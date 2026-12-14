@@ -1,6 +1,6 @@
 from hashlib import sha256
 
-from repomind.models import Chunk, Symbol
+from repomind.core import Chunk, Symbol
 from repomind.parser import extract_symbols
 
 

@@ -7,7 +7,7 @@ import tree_sitter_python
 import tree_sitter_javascript
 import tree_sitter_typescript
 
-from repomind.models import Symbol
+from repomind.core import Symbol
 
 
 # Maps file extensions to their respective grammars.

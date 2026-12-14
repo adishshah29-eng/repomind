@@ -1,0 +1,308 @@
+# RepoMind — Development Progress
+
+Last initialized: 2026-12-15
+
+Current focus:
+Establish shared agent context, verify Phase 2,
+then modular refactoring.
+
+## 1. Status
+
+| Phase | Component | Status |
+|---|---|---|
+| 0 | Python package, CLI, development setup | Complete — maintainer confirmed |
+| 1 | Scanner, file filtering, scanner tests | Complete — maintainer confirmed |
+| 2 | Tree-sitter parsing and intelligent chunking | Code supplied; local implementation/test status unconfirmed |
+| 2.5 | Modular repository refactoring | Planned; not confirmed applied |
+| 3 | Local embeddings | Pending |
+| 4 | Persistent SQLite vector and metadata storage | Pending |
+| 5 | Semantic search | Pending |
+| 6 | Hybrid search and ranking | Pending |
+| 7 | Incremental indexing and optional watching | Pending |
+| 8 | MCP / Claude Code / Antigravity integration | Pending |
+| 9 | Dependency and symbol graph | Pending |
+| 10 | Persistent project memory | Pending |
+| 11 | Interactive 3D dashboard | Pending |
+| 12 | Benchmarking, packaging and open-source release | Pending |
+
+Do not infer completion from code snippets supplied in chat.
+
+Verify with source inspection and tests.
+
+The first agent to work here should update this status
+from the actual checkout.
+
+## 2. Current folder structure — expected pre-refactor baseline
+
+This is the last described layout if Phase 2 was applied.
+
+Phase 2 paths are marked with `*`.
+
+It is not a live filesystem listing.
+Generated folders and files are omitted.
+
+```text
+RepoMind/
+├── src/repomind/
+│   ├── __init__.py
+│   ├── cli.py
+│   ├── scanner.py
+│   ├── models.py *
+│   ├── parser.py *
+│   └── chunker.py *
+├── tests/
+│   ├── test_scanner.py
+│   └── test_chunker.py *
+├── benchmarks/
+├── docs/
+├── pyproject.toml
+├── README.md
+├── .gitignore
+├── AGENTS.md
+├── CONTEXT.md
+├── progress.md
+└── CLAUDE.md
+```
+
+## 3. Target folder structure — after Phase 2.5
+
+```text
+RepoMind/
+├── src/repomind/
+│   ├── __init__.py
+│   ├── cli.py
+│   ├── core/
+│   │   ├── __init__.py
+│   │   └── models.py
+│   ├── commands/
+│   │   ├── __init__.py
+│   │   ├── doctor.py
+│   │   ├── scan.py
+│   │   └── chunks.py
+│   ├── scanner/
+│   │   ├── __init__.py
+│   │   ├── repository.py
+│   │   ├── ignore_rules.py
+│   │   └── file_types.py
+│   ├── parser/
+│   │   ├── __init__.py
+│   │   └── tree_sitter_parser.py
+│   ├── chunker/
+│   │   ├── __init__.py
+│   │   └── code_chunker.py
+│   └── utils/
+│       ├── __init__.py
+│       └── console.py
+├── tests/
+│   ├── unit/
+│   │   ├── test_scanner.py
+│   │   └── test_chunker.py
+│   ├── integration/
+│   └── fixtures/
+├── benchmarks/
+├── docs/
+├── pyproject.toml
+├── README.md
+├── .gitignore
+├── AGENTS.md
+├── CONTEXT.md
+├── progress.md
+└── CLAUDE.md
+```
+
+Future modules — create only when needed:
+
+```text
+src/repomind/
+├── embeddings/
+│   ├── base.py
+│   ├── local.py
+│   ├── factory.py
+│   └── cloud.py (later)
+│
+├── storage/
+│   ├── database.py
+│   ├── schema.py
+│   ├── vector_store.py
+│   ├── keyword_store.py
+│   └── metadata_store.py
+│
+├── indexing/
+│   ├── pipeline.py
+│   ├── incremental.py
+│   └── watcher.py
+│
+├── retrieval/
+│   ├── semantic.py
+│   ├── keyword.py
+│   ├── hybrid.py
+│   └── ranking/context building
+│
+├── graph/
+│   ├── dependencies.py
+│   ├── symbols.py
+│   └── projection.py
+│
+├── memory/
+│   ├── manager.py
+│   └── retrieval.py
+│
+├── integrations/
+│   ├── claude.py
+│   └── antigravity.py
+│
+└── mcp/
+    ├── server.py
+    └── tools.py
+```
+
+Additional future project directories and files:
+
+```text
+dashboard/
+examples/
+scripts/
+.github/workflows/
+LICENSE
+CONTRIBUTING.md
+```
+
+The MIT license is proposed, pending confirmation.
+
+## 4. Architecture
+
+```text
++-----------------------------------------+
+|           PRESENTATION LAYER            |
+|       CLI / MCP / dashboard             |
++--------------------+--------------------+
+                     |
++--------------------v--------------------+
+|           APPLICATION LAYER             |
+|     indexing / retrieval / memory       |
++--------------------+--------------------+
+                     |
++--------------------v--------------------+
+|            PROCESSING LAYER             |
+| scanner / parser / chunker / embeddings |
++--------------------+--------------------+
+                     |
++--------------------v--------------------+
+|           PERSISTENCE LAYER             |
+| SQLite / vectors / FTS5 / metadata      |
++-----------------------------------------+
+
+CORE: Shared models and configuration
+```
+
+Application services coordinate processing and persistence.
+
+CLI, MCP and dashboard reuse these services.
+
+Processing and storage must not import the presentation layer.
+
+See `CONTEXT.md` for the data flow and technology stack.
+
+## 5. Validation baseline and limitations
+
+- Maintainer confirmed Phase 0 and 1 commands and tests worked.
+- Seven scanner tests were supplied.
+- Exact test log was not shared.
+- Phase 2 adds 14 chunker/parser tests.
+- Expected total is 21, not a confirmed test result.
+- Existing CLI commands: `doctor`, `scan`.
+- `chunks` is available when Phase 2 is implemented.
+- Scanner uses an extension allowlist.
+- Scanner excludes common sensitive filenames.
+- Scanner supports nested ignore rules.
+- Maximum eligible file size is 1 MiB.
+- Full Git ignore parity and secret detection are not guaranteed.
+- Phase 2 design supports five syntax-aware extensions
+  with text fallback.
+- Nested symbol coverage, same-line precision,
+  and tokenizer-aware chunking are limited.
+- No embedding model or persistent index has been implemented
+  in the supplied code.
+
+## 6. Next task — Phase 2.5
+
+1. Inspect Git status, current tree and installed
+   package configuration.
+
+2. Verify Phase 2 exists and run the full baseline suite.
+   Finish or repair Phase 2 first if needed.
+
+3. Move shared models, scanner, parser, chunker and CLI
+   commands into the target modules.
+
+4. Preserve package-level imports, for example:
+
+   from repomind.scanner import scan_repository
+
+5. Remove conflicting flat files once moved.
+
+6. Split scanner rules and file types from traversal.
+
+7. Keep CLI registration centralized.
+
+8. Reinstall the editable package.
+
+9. Verify CLI commands and tests.
+
+10. Add regression tests if behavior changes.
+
+11. Replace the expected current tree with the observed layout.
+
+12. Record actual test output.
+
+13. Mark verified phases complete.
+
+14. Suggest a refactor commit.
+
+15. Begin Phase 3 only after refactoring is verified
+    and the maintainer requests the next phase.
+
+Suggested refactor commit:
+
+refactor: reorganize RepoMind into modular architecture
+
+## 7. Session log
+
+### 2026-12-15 — Agent handoff documentation
+
+Work:
+- Establish AGENTS.md.
+- Establish CONTEXT.md.
+- Establish progress.md.
+- Establish optional Claude compatibility bridge.
+
+Source of status:
+Conversation and maintainer confirmation of Phases 0–1.
+
+No live repository inspection.
+
+Tests run:
+None for this documentation update.
+
+No test result claimed.
+
+Blocker:
+Actual Phase 2 and refactor status must be checked locally.
+
+Next action:
+Verify checkout and execute Section 6 when requested.
+
+## 8. Future session log format
+
+For future entries record:
+
+- Date
+- Task
+- Files changed
+- Decisions
+- Actual validation
+- Blockers
+- Next action
+- Commit hash, if available
+
+Keep this log concise and retain historical evidence.
