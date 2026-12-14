@@ -1,0 +1,41 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.*
+
+# IDE files
+.vscode/
+.idea/
+
+# RepoMind generated data
+.repomind/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Models and generated caches
+models/
+.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
