@@ -306,3 +306,66 @@ For future entries record:
 - Commit hash, if available
 
 Keep this log concise and retain historical evidence.
+
+### 2026-12-15 — Phase 3: Local Embedding Engine
+
+#### Implementation
+
+- Implemented abstract embedding provider.
+- Implemented FastEmbed local provider.
+- Implemented provider factory.
+- Implemented cosine similarity.
+- Added lazy model loading.
+- Added global model caching.
+- Added batch-based embedding generation.
+- Added CPU-only inference.
+- Added model-setup CLI command.
+- Added embed-demo CLI command.
+
+#### Model configuration
+
+- Model: BAAI/bge-small-en-v1.5
+- Runtime: ONNX Runtime
+- Dimensions: 384
+- Data type: Float32
+- Bytes per vector: 1536
+- Batch size: 8
+- Inference threads: 2
+- Provider: Local
+- Embedding API cost: Zero
+
+#### Actual validation
+
+| Query | Top result | Score | Duration |
+|---|---|---:|---:|
+| Where are user passwords validated? | authenticate_user | 0.7251 | 1.448s |
+| Where are passwords validated? | authenticate_user | 0.7010 | 1.467s |
+| How is the dashboard rendered? | render_dashboard | 0.7936 | 1.699s |
+| How does authentication work? | authenticate_user | 0.6979 | 1.514s |
+
+- Correct top-ranked results: 4/4
+- Demo Recall@1: 100%
+- Average demo duration: 1.532 seconds
+- Existing scanner and chunker tests: 21 passed
+- Existing test execution time: 0.37 seconds
+- Embedding-specific tests: Pending verification
+- Real local inference: Verified
+- Disconnected-network inference: Not independently confirmed
+
+These results represent a small demonstration,
+not a production retrieval benchmark.
+
+#### Known limitations
+
+- Embeddings currently exist only in memory.
+- Document embeddings are regenerated for each demo.
+- No persistent database.
+- No complete repository indexing pipeline.
+- No incremental indexing.
+- No tokenizer-aware chunk enforcement.
+- No hybrid retrieval.
+- No production retrieval benchmarks.
+
+#### Next milestone
+
+Phase 4 — Persistent Vector Storage and Repository Indexing.

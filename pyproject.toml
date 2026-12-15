@@ -16,7 +16,9 @@ dependencies = [
     "tree-sitter>=0.25,<0.26",
     "tree-sitter-python==0.25.0",
     "tree-sitter-javascript==0.25.0",
-    "tree-sitter-typescript==0.23.2"
+    "tree-sitter-typescript==0.23.2",
+    "fastembed==0.9.1",
+    "numpy>=1.26,<3"
 ]
 
 [project.optional-dependencies]

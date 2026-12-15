@@ -7,7 +7,10 @@ from repomind.commands.scan import scan
 from repomind.commands.chunks import inspect_chunks
 
 from repomind.utils.console import console
-
+from repomind.commands.embeddings import (
+    model_setup,
+    embed_demo
+)
 
 app = typer.Typer(
     name="repomind",
@@ -40,6 +43,9 @@ app.command("scan")(scan)
 
 app.command("chunks")(inspect_chunks)
 
+app.command("model-setup")(model_setup)
+
+app.command("embed-demo")(embed_demo)
 
 if __name__ == "__main__":
     app()
