@@ -27,6 +27,12 @@ from repomind.commands.intelligence import (
     deps,
 )
 
+from repomind.commands.memory import (
+    remember,
+    memories,
+    forget,
+)
+
 app = typer.Typer(
     name="repomind",
     help="Local codebase intelligence for AI agents.",
@@ -69,6 +75,10 @@ app.command("serve")(serve)
 
 app.command("tree")(tree)
 app.command("deps")(deps)
+
+app.command("remember")(remember)
+app.command("memories")(memories)
+app.command("forget")(forget)
 
 if __name__ == "__main__":
     app()

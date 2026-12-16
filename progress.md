@@ -631,3 +631,36 @@ Phase 8 — MCP Server Integration.
 #### Next milestone
 
 Phase 10 — Persistent Project Memory.
+### Phase 10 — Persistent Project Memory
+
+#### Implementation
+
+- Repository-scoped persistent memory.
+- Independent SQLite memory database.
+- Decision, context, handoff and note categories.
+- Case-insensitive keyword retrieval.
+- Memory category filtering.
+- Explicit memory deletion.
+- Three memory CLI commands.
+- Three additional MCP tools.
+- Total MCP tools: 12.
+
+#### Validation
+
+- Integration tests: [actual result]
+- Complete test suite: [actual result]
+- CLI verification: [actual result]
+- MCP verification: [actual result]
+- Cross-session persistence: [actual result]
+
+#### Limitations
+
+- Keyword-based memory retrieval.
+- No automatic memory extraction.
+- No semantic memory ranking.
+- Memory is stored locally without encryption.
+- Memory requires explicit saving.
+
+#### Next phase
+
+Phase 11 — Interactive Dashboard and 3D Visualization.
