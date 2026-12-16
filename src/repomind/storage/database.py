@@ -31,6 +31,28 @@ def get_database_path(root: Path) -> Path:
     return database
 
 
+def ensure_index_directory(directory: Path) -> None:
+    """Create the index directory and keep it out of Git."""
+
+    directory.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    try:
+
+        with (directory / ".gitignore").open(
+            "x",
+            encoding="utf-8"
+        ) as ignore_file:
+
+            ignore_file.write("*\n")
+
+    except FileExistsError:
+
+        pass
+
+
 def connect_database(
     root: Path,
     read_only: bool = False
@@ -56,10 +78,7 @@ def connect_database(
 
     else:
 
-        database_path.parent.mkdir(
-            parents=True,
-            exist_ok=True
-        )
+        ensure_index_directory(database_path.parent)
 
         connection = sqlite3.connect(
             database_path,

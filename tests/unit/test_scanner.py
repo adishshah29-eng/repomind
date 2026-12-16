@@ -1,3 +1,6 @@
+import os
+import subprocess
+import sys
 from repomind.scanner import scan_repository
 
 
@@ -132,3 +135,18 @@ def test_ignores_large_files(tmp_path):
     results = scan_repository(tmp_path)
 
     assert results == []
+
+def test_redirected_output_survives_unencodable_characters():
+
+    code = (
+        "from repomind.utils.console import console;"
+        "console.print(chr(0x280b))"
+    )
+
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        capture_output=True,
+        env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+    )
+
+    assert result.returncode == 0, result.stderr

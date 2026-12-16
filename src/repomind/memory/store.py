@@ -4,7 +4,10 @@ from pathlib import Path
 from datetime import datetime, timezone
 from contextlib import closing
 
-from repomind.storage import get_database_path
+from repomind.storage.database import (
+    ensure_index_directory,
+    get_database_path,
+)
 from repomind.scanner.ignore_rules import is_link_or_junction
 
 
@@ -69,10 +72,7 @@ def connect_memory(
 
     else:
 
-        path.parent.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
+        ensure_index_directory(path.parent)
 
         connection = sqlite3.connect(
             path,
@@ -89,6 +89,14 @@ def connect_memory(
     )
 
     return connection
+
+
+def has_memory_table(connection: sqlite3.Connection) -> bool:
+    """A database can exist before its first successful save."""
+
+    return connection.execute(
+        "SELECT 1 FROM sqlite_master WHERE name = 'memories'"
+    ).fetchone() is not None
 
 
 def validate_kind(kind: str) -> str:
@@ -246,6 +254,9 @@ def search_memory(
         )
     ) as connection:
 
+        if not has_memory_table(connection):
+            return []
+
         rows = connection.execute(
             sql,
             parameters,
@@ -271,6 +282,9 @@ def delete_memory(
     with closing(
         connect_memory(root)
     ) as connection:
+
+        if not has_memory_table(connection):
+            return False
 
         with connection:
 

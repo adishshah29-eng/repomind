@@ -129,6 +129,9 @@ def create_server(root: Path) -> FastMCP:
             limit_result_content(item)
             for item in result["results"]
         ]
+
+        return result
+
     @mcp.tool()
     def get_repository_tree(
         limit: int = 200,
@@ -172,7 +175,6 @@ def create_server(root: Path) -> FastMCP:
             depth=depth,
             limit=limit,
         )
-        return result
 
     @mcp.tool()
     def find_symbol(
@@ -420,7 +422,7 @@ def create_server(root: Path) -> FastMCP:
             "has_more": has_more,
         }
 
-        @mcp.tool()
+    @mcp.tool()
     def save_memory(
         title: str,
         content: str,

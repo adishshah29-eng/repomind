@@ -1,175 +1,48 @@
 # RepoMind — Development Progress
 
-Last initialized: 2026-12-15
+Last updated: 2026-12-16
 
 Current focus:
-Establish shared agent context, verify Phase 2,
-then modular refactoring.
+Batch A (Phase 10 closeout) is done. Next is Batch B,
+the dashboard API and launcher.
 
 ## 1. Status
 
 | Phase | Component | Status |
 |---|---|---|
-| 0 | Python package, CLI, development setup | Complete — maintainer confirmed |
-| 1 | Scanner, file filtering, scanner tests | Complete — maintainer confirmed |
-| 2 | Tree-sitter parsing and intelligent chunking | Code supplied; local implementation/test status unconfirmed |
-| 2.5 | Modular repository refactoring | Planned; not confirmed applied |
-| 3 | Local embeddings | Pending |
-| 4 | Persistent SQLite vector and metadata storage | Pending |
-| 5 | Semantic search | Pending |
-| 6 | Hybrid search and ranking | Pending |
-| 7 | Incremental indexing and optional watching | Pending |
-| 8 | MCP / Claude Code / Antigravity integration | Pending |
-| 9 | Dependency and symbol graph | Pending |
-| 10 | Persistent project memory | Pending |
-| 11 | Interactive 3D dashboard | Pending |
-| 12 | Benchmarking, packaging and open-source release | Pending |
+| 0–2 | Package, CLI, scanner, parsing and chunking | Complete |
+| 2.5 | Modular repository refactoring | Complete |
+| 3–5 | Embeddings, SQLite storage, semantic search | Complete |
+| 6 | Hybrid search, FTS5, symbol ranking, freshness | Complete |
+| 7 | Incremental indexing | Complete; optional watcher deferred |
+| 8 | MCP integration | Verified over stdio; Antigravity unverified |
+| 9 | Python dependency graph, tree, impact | Complete |
+| 10 | Persistent project memory | Complete |
+| 11 | Dashboard and 3D visualization | Pending |
+| 12 | Hardening, benchmarks, packaging, release | Pending |
 
-Do not infer completion from code snippets supplied in chat.
-
-Verify with source inspection and tests.
-
-The first agent to work here should update this status
-from the actual checkout.
-
-## 2. Current folder structure — expected pre-refactor baseline
-
-This is the last described layout if Phase 2 was applied.
-
-Phase 2 paths are marked with `*`.
-
-It is not a live filesystem listing.
-Generated folders and files are omitted.
+## 2. Current layout of `src/repomind/`
 
 ```text
-RepoMind/
-├── src/repomind/
-│   ├── __init__.py
-│   ├── cli.py
-│   ├── scanner.py
-│   ├── models.py *
-│   ├── parser.py *
-│   └── chunker.py *
-├── tests/
-│   ├── test_scanner.py
-│   └── test_chunker.py *
-├── benchmarks/
-├── docs/
-├── pyproject.toml
-├── README.md
-├── .gitignore
-├── AGENTS.md
-├── CONTEXT.md
-├── progress.md
-└── CLAUDE.md
+./: cli.py
+chunker/: code_chunker.py
+commands/: chunks.py, doctor.py, embeddings.py, index.py, intelligence.py, memory.py, scan.py, search.py, serve.py
+core/: models.py
+embeddings/: base.py, factory.py, local.py
+indexing/: files.py, incremental.py, pipeline.py
+intelligence/: dependencies.py, models.py, tree.py
+mcp_server/: server.py
+memory/: store.py
+parser/: tree_sitter_parser.py
+retrieval/: engine.py, freshness.py, hybrid.py, keyword.py, models.py, semantic.py
+scanner/: file_types.py, ignore_rules.py, repository.py
+storage/: database.py, keyword_store.py, metadata_store.py, schema.py, vector_store.py
+utils/: console.py, vector_math.py
 ```
 
-## 3. Target folder structure — after Phase 2.5
+Tests are in `tests/unit/` and `tests/integration/`.
 
-```text
-RepoMind/
-├── src/repomind/
-│   ├── __init__.py
-│   ├── cli.py
-│   ├── core/
-│   │   ├── __init__.py
-│   │   └── models.py
-│   ├── commands/
-│   │   ├── __init__.py
-│   │   ├── doctor.py
-│   │   ├── scan.py
-│   │   └── chunks.py
-│   ├── scanner/
-│   │   ├── __init__.py
-│   │   ├── repository.py
-│   │   ├── ignore_rules.py
-│   │   └── file_types.py
-│   ├── parser/
-│   │   ├── __init__.py
-│   │   └── tree_sitter_parser.py
-│   ├── chunker/
-│   │   ├── __init__.py
-│   │   └── code_chunker.py
-│   └── utils/
-│       ├── __init__.py
-│       └── console.py
-├── tests/
-│   ├── unit/
-│   │   ├── test_scanner.py
-│   │   └── test_chunker.py
-│   ├── integration/
-│   └── fixtures/
-├── benchmarks/
-├── docs/
-├── pyproject.toml
-├── README.md
-├── .gitignore
-├── AGENTS.md
-├── CONTEXT.md
-├── progress.md
-└── CLAUDE.md
-```
-
-Future modules — create only when needed:
-
-```text
-src/repomind/
-├── embeddings/
-│   ├── base.py
-│   ├── local.py
-│   ├── factory.py
-│   └── cloud.py (later)
-│
-├── storage/
-│   ├── database.py
-│   ├── schema.py
-│   ├── vector_store.py
-│   ├── keyword_store.py
-│   └── metadata_store.py
-│
-├── indexing/
-│   ├── pipeline.py
-│   ├── incremental.py
-│   └── watcher.py
-│
-├── retrieval/
-│   ├── semantic.py
-│   ├── keyword.py
-│   ├── hybrid.py
-│   └── ranking/context building
-│
-├── graph/
-│   ├── dependencies.py
-│   ├── symbols.py
-│   └── projection.py
-│
-├── memory/
-│   ├── manager.py
-│   └── retrieval.py
-│
-├── integrations/
-│   ├── claude.py
-│   └── antigravity.py
-│
-└── mcp/
-    ├── server.py
-    └── tools.py
-```
-
-Additional future project directories and files:
-
-```text
-dashboard/
-examples/
-scripts/
-.github/workflows/
-LICENSE
-CONTRIBUTING.md
-```
-
-The MIT license is proposed, pending confirmation.
-
-## 4. Architecture
+## 3. Architecture
 
 ```text
 +-----------------------------------------+
@@ -203,70 +76,25 @@ Processing and storage must not import the presentation layer.
 
 See `CONTEXT.md` for the data flow and technology stack.
 
-## 5. Validation baseline and limitations
+## 4. Known limitations
 
-- Maintainer confirmed Phase 0 and 1 commands and tests worked.
-- Seven scanner tests were supplied.
-- Exact test log was not shared.
-- Phase 2 adds 14 chunker/parser tests.
-- Expected total is 21, not a confirmed test result.
-- Existing CLI commands: `doctor`, `scan`.
-- `chunks` is available when Phase 2 is implemented.
-- Scanner uses an extension allowlist.
-- Scanner excludes common sensitive filenames.
-- Scanner supports nested ignore rules.
-- Maximum eligible file size is 1 MiB.
-- Full Git ignore parity and secret detection are not guaranteed.
-- Phase 2 design supports five syntax-aware extensions
-  with text fallback.
-- Nested symbol coverage, same-line precision,
-  and tokenizer-aware chunking are limited.
-- No embedding model or persistent index has been implemented
-  in the supplied code.
+- Dependency analysis covers static Python imports only.
+  `from package import name` resolves to the package
+  `__init__.py`, not the module that defines the name.
+- `index`, `scan` and `status` take the repository as an
+  argument; memory, search and graph commands use `--path`.
+- Memory is stored unencrypted. User approval before saving
+  is an instruction to the agent, not enforced by code.
+- Historical entries below contain `[actual result]`
+  placeholders that were never filled in.
 
-## 6. Next task — Phase 2.5
+## 5. Next task — Batch B (Phase 11.1)
 
-1. Inspect Git status, current tree and installed
-   package configuration.
+Dashboard API and launcher: optional `dashboard` extra,
+loopback-only `repomind dashboard`, API tests with a
+temporary repository and fake provider.
 
-2. Verify Phase 2 exists and run the full baseline suite.
-   Finish or repair Phase 2 first if needed.
-
-3. Move shared models, scanner, parser, chunker and CLI
-   commands into the target modules.
-
-4. Preserve package-level imports, for example:
-
-   from repomind.scanner import scan_repository
-
-5. Remove conflicting flat files once moved.
-
-6. Split scanner rules and file types from traversal.
-
-7. Keep CLI registration centralized.
-
-8. Reinstall the editable package.
-
-9. Verify CLI commands and tests.
-
-10. Add regression tests if behavior changes.
-
-11. Replace the expected current tree with the observed layout.
-
-12. Record actual test output.
-
-13. Mark verified phases complete.
-
-14. Suggest a refactor commit.
-
-15. Begin Phase 3 only after refactoring is verified
-    and the maintainer requests the next phase.
-
-Suggested refactor commit:
-
-refactor: reorganize RepoMind into modular architecture
-
-## 7. Session log
+## 6. Session log
 
 ### 2026-12-15 — Agent handoff documentation
 
@@ -292,7 +120,7 @@ Actual Phase 2 and refactor status must be checked locally.
 Next action:
 Verify checkout and execute Section 6 when requested.
 
-## 8. Future session log format
+## 7. Future session log format
 
 For future entries record:
 
@@ -664,3 +492,29 @@ Phase 10 — Persistent Project Memory.
 #### Next phase
 
 Phase 11 — Interactive Dashboard and 3D Visualization.
+
+### 2026-12-16 — Batch A: Phase 10 closeout
+
+Fixed:
+- `server.py` had an `IndentationError`; no MCP tool loaded.
+- MCP `search_code` returned nothing (displaced `return`).
+- A memory database without a table raised a SQL error.
+- `.repomind/` was not ignored by Git in other repositories;
+  it now gets its own `.gitignore`.
+- Piped CLI output crashed on Windows (`UnicodeEncodeError`).
+
+Actual validation:
+- Full suite: 190 passed (was 171 passed, 10 failed).
+- Disposable repository, real model: memory CLI, rebuild
+  survival, memory across two MCP sessions, MCP refresh of
+  a new file and retrieval of its symbol, 12 MCP tools.
+- SQLite integrity, foreign key and FTS checks: passed.
+- Junctioned `.repomind/`: rejected.
+- `tree`, `deps` and reverse impact: run on this repository.
+- Incremental refresh of this repository: 127 embeddings
+  generated, 353 reused.
+
+Not verified:
+- Antigravity connection.
+- Claude Code reconnection to the fixed MCP server.
+- Network-disconnected run (MCP uses offline model loading).

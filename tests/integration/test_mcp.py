@@ -152,14 +152,20 @@ def test_mcp_tool_registration(indexed_repo):
 
     tools = asyncio.run(execute())
 
-    assert {
+    assert tools == {
         "search_code",
         "find_symbol",
         "get_file_context",
         "refresh_index",
         "get_index_status",
         "list_indexed_files",
-    }.issubset(tools)
+        "get_repository_tree",
+        "get_dependencies",
+        "analyze_impact",
+        "save_memory",
+        "search_memory",
+        "delete_memory",
+    }
 
 
 def test_mcp_index_status(indexed_repo):
@@ -308,3 +314,62 @@ def test_mcp_rejects_invalid_top_k(indexed_repo):
     )
 
     assert response.isError
+
+
+def mcp_result(root, name, arguments=None):
+
+    return read_result(
+        asyncio.run(
+            call_tool(root, name, arguments)
+        )
+    )
+
+
+def test_mcp_memory_persists_across_sessions(indexed_repo):
+
+    saved = mcp_result(
+        indexed_repo,
+        "save_memory",
+        {"title": "Handoff", "content": "Continue with payments."},
+    )
+
+    found = mcp_result(
+        indexed_repo,
+        "search_memory",
+        {"query": "PAYMENTS"},
+    )
+
+    assert found["results"][0]["id"] == saved["id"]
+
+    deleted = mcp_result(
+        indexed_repo,
+        "delete_memory",
+        {"memory_id": saved["id"]},
+    )
+
+    assert deleted["deleted"] is True
+
+
+@pytest.mark.parametrize(
+    "name, arguments, expected",
+    [
+        ("get_repository_tree", {}, "payment.py"),
+        ("get_dependencies", {"file_path": "checkout.py"}, "payment.py"),
+        ("analyze_impact", {"file_path": "payment.py"}, "checkout.py"),
+    ],
+)
+def test_mcp_intelligence_tools(
+    indexed_repo,
+    name,
+    arguments,
+    expected,
+):
+
+    (indexed_repo / "checkout.py").write_text(
+        "import payment\n",
+        encoding="utf-8",
+    )
+
+    result = mcp_result(indexed_repo, name, arguments)
+
+    assert expected in json.dumps(result)

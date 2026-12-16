@@ -1,4 +1,10 @@
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
 import pytest
+
+from repomind.embeddings import EmbeddingProvider
+from repomind.indexing import build_index
 
 from repomind.memory import (
     save_memory,
@@ -6,6 +12,21 @@ from repomind.memory import (
     delete_memory,
     get_memory_path,
 )
+
+
+class FakeProvider(EmbeddingProvider):
+
+    model_name = "memory-test-model"
+    dimension = 3
+
+    def embed_documents(self, documents):
+
+        for _ in documents:
+            yield np.array([1, 0, 0], dtype=np.float32)
+
+    def embed_query(self, query):
+
+        return np.array([1, 0, 0], dtype=np.float32)
 
 
 def test_save_memory(tmp_path):
@@ -286,3 +307,55 @@ def test_memory_cli_imports():
     assert callable(remember)
     assert callable(memories)
     assert callable(forget)
+
+
+def test_database_without_schema(tmp_path):
+
+    path = get_memory_path(tmp_path)
+    path.parent.mkdir()
+    path.touch()
+
+    assert search_memory(tmp_path) == []
+    assert delete_memory(tmp_path, 1) is False
+
+
+def test_memory_directory_is_ignored_by_git(tmp_path):
+
+    save_memory(tmp_path, title="Private", content="Local only.")
+
+    ignore_file = get_memory_path(tmp_path).parent / ".gitignore"
+
+    assert ignore_file.read_text(encoding="utf-8") == "*\n"
+
+
+def test_concurrent_saves(tmp_path):
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+
+        saved = list(
+            pool.map(
+                lambda number: save_memory(
+                    tmp_path,
+                    title=f"Memory {number}",
+                    content="Concurrent write.",
+                ),
+                range(16),
+            )
+        )
+
+    assert len({memory["id"] for memory in saved}) == 16
+
+
+def test_memory_survives_index_rebuild(tmp_path):
+
+    (tmp_path / "app.py").write_text(
+        "def helper():\n    return 1\n",
+        encoding="utf-8",
+    )
+
+    save_memory(tmp_path, title="Keep", content="Across rebuilds.")
+
+    build_index(tmp_path, FakeProvider())
+    build_index(tmp_path, FakeProvider(), rebuild=True)
+
+    assert search_memory(tmp_path)[0]["title"] == "Keep"
