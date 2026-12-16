@@ -1,0 +1,129 @@
+{
+ "repository": "https://github.com/scrapy/scrapy",
+ "commit": "d890731bd74d2da560df5d1e77e7004400fc1e82",
+ "labelled_by": "AI coding assistant that helped build RepoMind; checked against source, not independently reviewed",
+ "queries": [
+  {
+   "id": 1,
+   "type": "natural",
+   "query": "How does Scrapy decide whether a failed request should be retried again, and how are the attempts counted?",
+   "expected": [
+    {
+     "file": "scrapy/downloadermiddlewares/retry.py",
+     "symbol": "get_retry_request"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "natural",
+   "query": "Where are duplicate requests detected so that the same page is not crawled twice?",
+   "expected": [
+    {
+     "file": "scrapy/dupefilters.py",
+     "symbol": "RFPDupeFilter.request_seen"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "symbol",
+   "query": "Where is the function that computes a request fingerprint implemented?",
+   "expected": [
+    {
+     "file": "scrapy/utils/request.py",
+     "symbol": "fingerprint"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bug",
+   "query": "A redirected POST request arrives at the new URL as a GET. Which code changes the method?",
+   "expected": [
+    {
+     "file": "scrapy/downloadermiddlewares/redirect.py",
+     "symbol": "RedirectMiddleware.process_response"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "natural",
+   "query": "How is the download delay adjusted automatically based on how slowly a server responds?",
+   "expected": [
+    {
+     "file": "scrapy/extensions/throttle.py",
+     "symbol": "AutoThrottle._adjust_delay"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "bug",
+   "query": "Requests to a domain outside allowed_domains never get downloaded. Which code drops them?",
+   "expected": [
+    {
+     "file": "scrapy/downloadermiddlewares/offsite.py",
+     "symbol": "OffsiteMiddleware.process_request"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "location",
+   "query": "Where is the crawl depth limit enforced?",
+   "expected": [
+    {
+     "file": "scrapy/spidermiddlewares/depth.py",
+     "symbol": "DepthMiddleware.get_processed_request"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "natural",
+   "query": "How does the scheduler choose between the memory queue and the disk queue for requests?",
+   "expected": [
+    {
+     "file": "scrapy/core/scheduler.py",
+     "symbol": "Scheduler.enqueue_request"
+    },
+    {
+     "file": "scrapy/core/scheduler.py",
+     "symbol": "Scheduler.next_request"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "bug",
+   "query": "A small compressed response could expand into a huge body in memory. Where is the decompressed size limited?",
+   "expected": [
+    {
+     "file": "scrapy/downloadermiddlewares/httpcompression.py",
+     "symbol": "HttpCompressionMiddleware.process_response"
+    },
+    {
+     "file": "scrapy/utils/_compression.py",
+     "symbol": "_check_max_size"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "location",
+   "query": "Where are robots.txt rules downloaded and checked before a request is sent?",
+   "expected": [
+    {
+     "file": "scrapy/downloadermiddlewares/robotstxt.py",
+     "symbol": "RobotsTxtMiddleware.robot_parser"
+    },
+    {
+     "file": "scrapy/downloadermiddlewares/robotstxt.py",
+     "symbol": "RobotsTxtMiddleware.process_request_2"
+    }
+   ]
+  }
+ ]
+}

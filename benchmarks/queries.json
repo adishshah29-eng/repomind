@@ -1,0 +1,570 @@
+{
+ "commit": "23ec5cf",
+ "labelled_by": "AI coding assistant that helped build RepoMind; not independently reviewed",
+ "queries": [
+  {
+   "id": 1,
+   "type": "natural",
+   "query": "How does the system prevent outdated code from being retrieved?",
+   "expected": [
+    {
+     "file": "src/repomind/retrieval/freshness.py",
+     "symbol": "SourceFreshnessChecker"
+    },
+    {
+     "file": "src/repomind/retrieval/freshness.py",
+     "symbol": "CandidateFilter"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "natural",
+   "query": "How are semantic, keyword and symbol results combined into one ranking?",
+   "expected": [
+    {
+     "file": "src/repomind/retrieval/hybrid.py",
+     "symbol": "reciprocal_rank_fusion"
+    },
+    {
+     "file": "src/repomind/retrieval/hybrid.py",
+     "symbol": "fuse_search_results"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "natural",
+   "query": "How are source files split into pieces before embedding?",
+   "expected": [
+    {
+     "file": "src/repomind/chunker/code_chunker.py",
+     "symbol": "chunk_file"
+    },
+    {
+     "file": "src/repomind/chunker/code_chunker.py",
+     "symbol": "split_region"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "natural",
+   "query": "How are functions and classes extracted from JavaScript and Python code?",
+   "expected": [
+    {
+     "file": "src/repomind/parser/tree_sitter_parser.py",
+     "symbol": "extract_symbols"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "natural",
+   "query": "Only re-embed the files that changed since the last index",
+   "expected": [
+    {
+     "file": "src/repomind/indexing/incremental.py",
+     "symbol": "refresh_index"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "natural",
+   "query": "How is a repository indexed for the first time?",
+   "expected": [
+    {
+     "file": "src/repomind/indexing/pipeline.py",
+     "symbol": "build_index"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "natural",
+   "query": "How are vectors stored in SQLite as bytes?",
+   "expected": [
+    {
+     "file": "src/repomind/storage/vector_store.py",
+     "symbol": "serialize_vector"
+    },
+    {
+     "file": "src/repomind/storage/vector_store.py",
+     "symbol": "insert_embedding"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "natural",
+   "query": "Create the database tables and full text search triggers",
+   "expected": [
+    {
+     "file": "src/repomind/storage/schema.py",
+     "symbol": "initialize_schema"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "natural",
+   "query": "How is cosine similarity computed for many vectors at once?",
+   "expected": [
+    {
+     "file": "src/repomind/utils/vector_math.py",
+     "symbol": "cosine_similarity_batch"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "natural",
+   "query": "Which files are skipped because they may contain secrets?",
+   "expected": [
+    {
+     "file": "src/repomind/scanner/ignore_rules.py",
+     "symbol": "is_sensitive"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "natural",
+   "query": "How does the scanner walk the repository and respect gitignore?",
+   "expected": [
+    {
+     "file": "src/repomind/scanner/repository.py",
+     "symbol": "scan_repository"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "natural",
+   "query": "Protect against symlinks and Windows junctions escaping the project",
+   "expected": [
+    {
+     "file": "src/repomind/scanner/ignore_rules.py",
+     "symbol": "is_link_or_junction"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "type": "natural",
+   "query": "How is the programming language of a file detected?",
+   "expected": [
+    {
+     "file": "src/repomind/scanner/file_types.py",
+     "symbol": "detect_language"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "type": "natural",
+   "query": "Find which files depend on a given Python file",
+   "expected": [
+    {
+     "file": "src/repomind/intelligence/dependencies.py",
+     "symbol": "dependency_report"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "type": "natural",
+   "query": "Resolve relative import statements to files in the project",
+   "expected": [
+    {
+     "file": "src/repomind/intelligence/dependencies.py",
+     "symbol": "extract_imports"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "type": "natural",
+   "query": "Build a tree view of the project folders",
+   "expected": [
+    {
+     "file": "src/repomind/intelligence/tree.py",
+     "symbol": "repository_tree"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "type": "natural",
+   "query": "Save a long term decision about the project for later sessions",
+   "expected": [
+    {
+     "file": "src/repomind/memory/store.py",
+     "symbol": "save_memory"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "type": "natural",
+   "query": "Look up previously saved project notes by keyword",
+   "expected": [
+    {
+     "file": "src/repomind/memory/store.py",
+     "symbol": "search_memory"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "type": "natural",
+   "query": "Load the embedding model lazily and keep it cached",
+   "expected": [
+    {
+     "file": "src/repomind/embeddings/local.py",
+     "symbol": "LocalEmbeddingProvider.load_model"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "type": "natural",
+   "query": "Read the current lines of a file for the agent before editing",
+   "expected": [
+    {
+     "file": "src/repomind/mcp_server/server.py",
+     "symbol": "create_server.get_file_context"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "type": "natural",
+   "query": "Show how many files and chunks are in the index",
+   "expected": [
+    {
+     "file": "src/repomind/indexing/pipeline.py",
+     "symbol": "read_index_status"
+    },
+    {
+     "file": "src/repomind/storage/metadata_store.py",
+     "symbol": "get_index_status"
+    },
+    {
+     "file": "src/repomind/commands/index.py",
+     "symbol": "status"
+    },
+    {
+     "file": "src/repomind/mcp_server/server.py",
+     "symbol": "create_server.get_index_status"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "type": "natural",
+   "query": "Turn a plain English question into a safe full text search expression",
+   "expected": [
+    {
+     "file": "src/repomind/retrieval/keyword.py",
+     "symbol": "build_match_query"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "type": "symbol",
+   "query": "reciprocal_rank_fusion",
+   "expected": [
+    {
+     "file": "src/repomind/retrieval/hybrid.py",
+     "symbol": "reciprocal_rank_fusion"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "type": "symbol",
+   "query": "SourceFreshnessChecker",
+   "expected": [
+    {
+     "file": "src/repomind/retrieval/freshness.py",
+     "symbol": "SourceFreshnessChecker"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "type": "symbol",
+   "query": "refresh_index",
+   "expected": [
+    {
+     "file": "src/repomind/indexing/incremental.py",
+     "symbol": "refresh_index"
+    },
+    {
+     "file": "src/repomind/mcp_server/server.py",
+     "symbol": "create_server.refresh_index"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "type": "symbol",
+   "query": "extract_symbols",
+   "expected": [
+    {
+     "file": "src/repomind/parser/tree_sitter_parser.py",
+     "symbol": "extract_symbols"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "type": "symbol",
+   "query": "deserialize_vector",
+   "expected": [
+    {
+     "file": "src/repomind/storage/vector_store.py",
+     "symbol": "deserialize_vector"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "type": "symbol",
+   "query": "create_embedding_provider",
+   "expected": [
+    {
+     "file": "src/repomind/embeddings/factory.py",
+     "symbol": "create_embedding_provider"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "type": "symbol",
+   "query": "is_source_path",
+   "expected": [
+    {
+     "file": "src/repomind/retrieval/freshness.py",
+     "symbol": "is_source_path"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "type": "symbol",
+   "query": "generate_chunk_id",
+   "expected": [
+    {
+     "file": "src/repomind/chunker/code_chunker.py",
+     "symbol": "generate_chunk_id"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "type": "symbol",
+   "query": "validate_schema",
+   "expected": [
+    {
+     "file": "src/repomind/storage/schema.py",
+     "symbol": "validate_schema"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "type": "symbol",
+   "query": "IncrementalResult",
+   "expected": [
+    {
+     "file": "src/repomind/indexing/incremental.py",
+     "symbol": "IncrementalResult"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "type": "bug",
+   "query": "Search fails with an embedding model mismatch error",
+   "expected": [
+    {
+     "file": "src/repomind/retrieval/engine.py",
+     "symbol": "search_repository"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "type": "bug",
+   "query": "Initialising twice says the repository is already indexed",
+   "expected": [
+    {
+     "file": "src/repomind/indexing/pipeline.py",
+     "symbol": "build_index"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "type": "bug",
+   "query": "Vector byte length is invalid when reading the database",
+   "expected": [
+    {
+     "file": "src/repomind/storage/vector_store.py",
+     "symbol": "deserialize_vector"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "type": "bug",
+   "query": "An unsafe index path error is raised for the .repomind folder",
+   "expected": [
+    {
+     "file": "src/repomind/storage/database.py",
+     "symbol": "get_database_path"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "type": "bug",
+   "query": "A file that is not valid UTF-8 is skipped during indexing",
+   "expected": [
+    {
+     "file": "src/repomind/indexing/files.py",
+     "symbol": "read_source"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "type": "bug",
+   "query": "Dependency depth outside the allowed range raises an error",
+   "expected": [
+    {
+     "file": "src/repomind/intelligence/dependencies.py",
+     "symbol": "dependency_report"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "type": "bug",
+   "query": "Memory title is rejected for being too long",
+   "expected": [
+    {
+     "file": "src/repomind/memory/store.py",
+     "symbol": "save_memory"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "type": "bug",
+   "query": "Search results are very long and get truncated for the agent",
+   "expected": [
+    {
+     "file": "src/repomind/mcp_server/server.py",
+     "symbol": "limit_result_content"
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "type": "location",
+   "query": "Where are the MCP tools registered?",
+   "expected": [
+    {
+     "file": "src/repomind/mcp_server/server.py",
+     "symbol": "create_server"
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "type": "location",
+   "query": "Where is the command that deletes a saved memory?",
+   "expected": [
+    {
+     "file": "src/repomind/commands/memory.py",
+     "symbol": "forget"
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "type": "location",
+   "query": "Where does the CLI print search results?",
+   "expected": [
+    {
+     "file": "src/repomind/commands/search.py",
+     "symbol": "search"
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "type": "location",
+   "query": "Where is the MCP server started from the command line?",
+   "expected": [
+    {
+     "file": "src/repomind/commands/serve.py",
+     "symbol": "serve"
+    },
+    {
+     "file": "src/repomind/mcp_server/server.py",
+     "symbol": "run_server"
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "type": "location",
+   "query": "Where is the health check for system dependencies?",
+   "expected": [
+    {
+     "file": "src/repomind/commands/doctor.py",
+     "symbol": "doctor"
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "type": "location",
+   "query": "Where is the model downloaded for offline use?",
+   "expected": [
+    {
+     "file": "src/repomind/commands/embeddings.py",
+     "symbol": "model_setup"
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "type": "location",
+   "query": "Where is the data structure for a code chunk defined?",
+   "expected": [
+    {
+     "file": "src/repomind/core/models.py",
+     "symbol": "Chunk"
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "type": "location",
+   "query": "Where is the abstract interface for embedding providers?",
+   "expected": [
+    {
+     "file": "src/repomind/embeddings/base.py",
+     "symbol": "EmbeddingProvider"
+    }
+   ]
+  }
+ ]
+}

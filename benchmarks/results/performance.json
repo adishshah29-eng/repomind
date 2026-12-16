@@ -1,0 +1,64 @@
+{
+ "measured_at": "2026-12-16T10:38:47.460546+00:00",
+ "environment": {
+  "os": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+  "logical_cpus": 8,
+  "ram_gib": 7.8,
+  "python": "3.11.9",
+  "model": "BAAI/bge-small-en-v1.5"
+ },
+ "commit": "23ec5cf",
+ "results": {
+  "full_index": {
+   "unit": "seconds, new process",
+   "runs": 5,
+   "median": 64.56,
+   "min": 64.34,
+   "max": 64.69
+  },
+  "unchanged_refresh": {
+   "unit": "seconds, new process",
+   "runs": 5,
+   "median": 1.98,
+   "min": 1.97,
+   "max": 2.0
+  },
+  "one_file_refresh": {
+   "unit": "seconds, new process",
+   "runs": 5,
+   "median": 2.81,
+   "min": 2.79,
+   "max": 2.89
+  },
+  "cold_cli_search": {
+   "unit": "seconds, new process",
+   "runs": 5,
+   "median": 2.29,
+   "min": 2.25,
+   "max": 2.37
+  },
+  "warm_mcp_search": {
+   "unit": "milliseconds, stdio round trip",
+   "runs": 48,
+   "median": 108.35,
+   "min": 96.7,
+   "max": 123.31
+  },
+  "peak_memory_full_index": {
+   "unit": "MiB",
+   "runs": 5,
+   "median": 441.89,
+   "min": 441.33,
+   "max": 443.26
+  },
+  "peak_memory_search": {
+   "unit": "MiB",
+   "runs": 5,
+   "median": 245.45,
+   "min": 244.61,
+   "max": 246.38
+  },
+  "database_mib": 2.08
+ }
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepoMind embeddings</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f7f7f4; --fg:#14213d; --line:#d5d7dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#10172a; --fg:#eceef4; --line:#2e3855; } }
+  * { box-sizing: border-box; }
+  body { margin:0; height:100vh; display:grid; grid-template-columns:minmax(0,1fr) 290px;
+         background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,sans-serif; }
+  canvas { width:100%; height:100vh; touch-action:none; cursor:grab; }
+  canvas:active { cursor:grabbing; }
+  aside { border-left:1px solid var(--line); padding:20px; overflow:auto; overflow-wrap:anywhere; }
+  h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:15px; margin:24px 0 6px; }
+  p { margin:0 0 8px; }
+  button { display:flex; gap:8px; align-items:center; width:100%; padding:4px 6px; border:0;
+           border-radius:6px; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+  button:hover { background:var(--line); }
+  button[aria-pressed="false"] { opacity:.45; text-decoration:line-through; }
+  :focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+  i { width:11px; height:11px; border-radius:50%; flex:none; }
+  @media (max-width:700px) { body { grid-template-columns:1fr; height:auto; }
+    canvas { height:65vh; } aside { border-left:0; border-top:1px solid var(--line); } }
+</style>
+<canvas id="c" tabindex="0" aria-label="3D scatter of code chunks. Arrow keys rotate, plus and minus zoom."></canvas>
+<aside>
+  <h1 id="title"></h1>
+  <p id="summary"></p>
+  <p>Drag to rotate, scroll to zoom, click a point. Nearby points are roughly similar code. This picture is approximate and search does not use it.</p>
+  <h2>Selected</h2>
+  <p id="selected" role="status">Nothing selected.</p>
+  <h2>Folders</h2>
+  <div id="legend"></div>
+</aside>
+<script>
+const data = __DATA__;
+const $ = id => document.getElementById(id);
+const canvas = $("c"), ctx = canvas.getContext("2d");
+const colors = ["#0f8ca0","#d7263d","#c88700","#5b6ee1","#3f9142","#a44fb5","#d8662b","#7a7f8c"];
+
+const folderOf = file => file.split("/").slice(0, -1).slice(0, 3).join("/") || "(root)";
+const counts = {};
+data.points.forEach(p => { p.folder = folderOf(p.file); counts[p.folder] = (counts[p.folder] || 0) + 1; });
+const folders = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+const color = folder => colors[Math.min(folders.indexOf(folder), colors.length - 1)];
+const hidden = new Set();
+
+$("title").textContent = data.repository;
+$("summary").textContent =
+  `${data.points.length} of ${data.total} chunks. These 3 axes keep ${data.variance}% of the variation.` +
+  (data.stale ? ` ${data.stale} changed files left out: run "repomind index".` : "");
+
+// The last colour is shared by every folder past the seventh.
+const groups = folders.slice(0, 7).map(f => [f, [f]]);
+if (folders.length > 7) groups.push(["other folders", folders.slice(7)]);
+groups.forEach(([name, members], i) => {
+  const b = document.createElement("button"), dot = document.createElement("i");
+  dot.style.background = colors[i];
+  const total = members.reduce((n, f) => n + counts[f], 0);
+  b.append(dot, `${name} (${total})`);
+  b.setAttribute("aria-pressed", "true");
+  b.onclick = () => {
+    const show = b.getAttribute("aria-pressed") === "false";
+    b.setAttribute("aria-pressed", String(show));
+    members.forEach(f => show ? hidden.delete(f) : hidden.add(f));
+    draw();
+  };
+  $("legend").append(b);
+});
+
+let yaw = 0.6, pitch = 0.35, zoom = 1, selected = null, drag = null;
+let spinning = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+let screen = [];
+
+function draw() {
+  const ratio = Math.min(devicePixelRatio || 1, 1.5);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * ratio; canvas.height = h * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const size = Math.min(w, h) * 0.38 * zoom;
+  const place = ([x, y, z]) => {
+    const x1 = x * Math.cos(yaw) + z * Math.sin(yaw), z1 = z * Math.cos(yaw) - x * Math.sin(yaw);
+    const y1 = y * Math.cos(pitch) - z1 * Math.sin(pitch), z2 = z1 * Math.cos(pitch) + y * Math.sin(pitch);
+    const k = 3 / (3 - z2);
+    return [w / 2 + x1 * size * k, h / 2 - y1 * size * k, z2, k];
+  };
+  const fg = getComputedStyle(document.body).color;
+  ctx.strokeStyle = fg; ctx.fillStyle = fg; ctx.font = "12px system-ui";
+  [["PC1",[1,0,0]], ["PC2",[0,1,0]], ["PC3",[0,0,1]]].forEach(([label, axis]) => {
+    const a = place(axis.map(v => -v)), b = place(axis);
+    ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    ctx.globalAlpha = 0.7; ctx.fillText(label, b[0] + 4, b[1]);
+  });
+  screen = data.points.filter(p => !hidden.has(p.folder)).map(p => [place(p.p), p])
+    .sort((a, b) => a[0][2] - b[0][2]);
+  screen.forEach(([[x, y, z, k], p]) => {
+    ctx.globalAlpha = 0.55 + 0.45 * (z + 1.8) / 3.6;
+    ctx.fillStyle = color(p.folder);
+    ctx.beginPath(); ctx.arc(x, y, 4 * k, 0, 7); ctx.fill();
+  });
+  const hit = screen.find(([, p]) => p === selected);
+  if (hit) {
+    ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.strokeStyle = fg;
+    ctx.beginPath(); ctx.arc(hit[0][0], hit[0][1], 10, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
+  }
+}
+
+canvas.onpointerdown = e => { spinning = false; drag = { x: e.clientX, y: e.clientY, moved: 0 }; canvas.setPointerCapture(e.pointerId); };
+canvas.onpointermove = e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  yaw += dx * 0.008; pitch += dy * 0.008;
+  drag = { x: e.clientX, y: e.clientY, moved: drag.moved + Math.abs(dx) + Math.abs(dy) };
+  draw();
+};
+canvas.onpointerup = e => {
+  if (drag && drag.moved < 5) {
+    const box = canvas.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+    const hit = [...screen].reverse().find(([s]) => Math.hypot(s[0] - x, s[1] - y) < 9);
+    selected = hit ? hit[1] : null;
+    $("selected").textContent = selected
+      ? `${selected.symbol} — ${selected.file}, lines ${selected.lines}` : "Nothing selected.";
+    draw();
+  }
+  drag = null;
+};
+canvas.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.min(6, Math.max(0.4, zoom * (e.deltaY > 0 ? 0.9 : 1.1))); draw(); }, { passive: false });
+canvas.onkeydown = e => {
+  const moves = { ArrowLeft: () => yaw -= 0.1, ArrowRight: () => yaw += 0.1, ArrowUp: () => pitch -= 0.1,
+                  ArrowDown: () => pitch += 0.1, "+": () => zoom *= 1.1, "=": () => zoom *= 1.1, "-": () => zoom *= 0.9 };
+  if (moves[e.key]) { e.preventDefault(); spinning = false; moves[e.key](); draw(); }
+};
+new ResizeObserver(draw).observe(canvas);
+matchMedia("(prefers-color-scheme: dark)").onchange = draw;
+(function spin() { if (spinning) { yaw += 0.003; draw(); requestAnimationFrame(spin); } })();
+draw();
+</script>
+</html>

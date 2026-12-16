@@ -20,6 +20,8 @@ from repomind.commands.index import (
 
 from repomind.commands.search import search
 
+from repomind.commands.visualize import visualize
+
 from repomind.commands.serve import serve
 
 from repomind.commands.intelligence import (
@@ -70,6 +72,8 @@ app.command("index")(index)
 app.command("status")(status)
 
 app.command("search")(search)
+
+app.command("visualize")(visualize)
 
 app.command("serve")(serve)
 

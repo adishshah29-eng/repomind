@@ -1,13 +1,24 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "repomind"
 version = "0.1.0"
-description = "Local codebase intelligence engine for AI agents"
+description = "Local codebase search and context for AI coding agents"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "adishshah29-eng" }]
+keywords = ["mcp", "code-search", "rag", "embeddings", "ai-agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Software Development",
+]
 
 dependencies = [
     "typer>=0.12,<1",
@@ -21,6 +32,10 @@ dependencies = [
     "numpy>=1.26,<3"
 ]
 
+[project.urls]
+Repository = "https://github.com/adishshah29-eng/repomind"
+Issues = "https://github.com/adishshah29-eng/repomind/issues"
+
 [project.optional-dependencies]
 dev = ["pytest>=8,<10"]
 mcp = ["mcp>=1.28,<2"]
@@ -30,6 +45,9 @@ repomind = "repomind.cli:app"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+repomind = ["intelligence/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

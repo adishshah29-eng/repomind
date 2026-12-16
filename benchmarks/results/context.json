@@ -1,0 +1,414 @@
+{
+ "measured_at": "2026-12-16T10:32:38.958238+00:00",
+ "environment": {
+  "os": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+  "logical_cpus": 8,
+  "ram_gib": 7.8,
+  "python": "3.11.9",
+  "model": "BAAI/bge-small-en-v1.5"
+ },
+ "commit": "23ec5cf",
+ "unit": "characters (measured). Tokens are not measured here.",
+ "top_keyword_files": 5,
+ "summary": {
+  "queries": 48,
+  "repomind_found": 44,
+  "keyword_files_found": 39,
+  "median_chars_when_repomind_found": {
+   "repomind_response": 6298,
+   "only_the_right_file": 4034
+  },
+  "when_both_found": {
+   "queries": 38,
+   "repomind_response": 6360,
+   "top_keyword_files": 24826
+  }
+ },
+ "details": [
+  {
+   "id": 1,
+   "repomind_found": false,
+   "repomind_chars": 7085,
+   "right_file_chars": 3639,
+   "keyword_files_found": false,
+   "keyword_files_chars": 21455
+  },
+  {
+   "id": 2,
+   "repomind_found": true,
+   "repomind_chars": 6935,
+   "right_file_chars": 1441,
+   "keyword_files_found": true,
+   "keyword_files_chars": 28544
+  },
+  {
+   "id": 3,
+   "repomind_found": true,
+   "repomind_chars": 5464,
+   "right_file_chars": 3602,
+   "keyword_files_found": true,
+   "keyword_files_chars": 28647
+  },
+  {
+   "id": 4,
+   "repomind_found": true,
+   "repomind_chars": 7820,
+   "right_file_chars": 5986,
+   "keyword_files_found": true,
+   "keyword_files_chars": 25102
+  },
+  {
+   "id": 5,
+   "repomind_found": true,
+   "repomind_chars": 6438,
+   "right_file_chars": 7004,
+   "keyword_files_found": true,
+   "keyword_files_chars": 34554
+  },
+  {
+   "id": 6,
+   "repomind_found": true,
+   "repomind_chars": 8523,
+   "right_file_chars": 4034,
+   "keyword_files_found": true,
+   "keyword_files_chars": 28234
+  },
+  {
+   "id": 7,
+   "repomind_found": true,
+   "repomind_chars": 6327,
+   "right_file_chars": 4703,
+   "keyword_files_found": true,
+   "keyword_files_chars": 21410
+  },
+  {
+   "id": 8,
+   "repomind_found": true,
+   "repomind_chars": 7949,
+   "right_file_chars": 4417,
+   "keyword_files_found": false,
+   "keyword_files_chars": 35637
+  },
+  {
+   "id": 9,
+   "repomind_found": true,
+   "repomind_chars": 6419,
+   "right_file_chars": 2407,
+   "keyword_files_found": true,
+   "keyword_files_chars": 16926
+  },
+  {
+   "id": 10,
+   "repomind_found": false,
+   "repomind_chars": 6945,
+   "right_file_chars": 2339,
+   "keyword_files_found": false,
+   "keyword_files_chars": 31253
+  },
+  {
+   "id": 11,
+   "repomind_found": true,
+   "repomind_chars": 5275,
+   "right_file_chars": 2932,
+   "keyword_files_found": true,
+   "keyword_files_chars": 16451
+  },
+  {
+   "id": 12,
+   "repomind_found": true,
+   "repomind_chars": 6270,
+   "right_file_chars": 2339,
+   "keyword_files_found": false,
+   "keyword_files_chars": 17052
+  },
+  {
+   "id": 13,
+   "repomind_found": true,
+   "repomind_chars": 5659,
+   "right_file_chars": 963,
+   "keyword_files_found": false,
+   "keyword_files_chars": 19489
+  },
+  {
+   "id": 14,
+   "repomind_found": true,
+   "repomind_chars": 7509,
+   "right_file_chars": 6645,
+   "keyword_files_found": true,
+   "keyword_files_chars": 26964
+  },
+  {
+   "id": 15,
+   "repomind_found": true,
+   "repomind_chars": 5576,
+   "right_file_chars": 6645,
+   "keyword_files_found": true,
+   "keyword_files_chars": 21436
+  },
+  {
+   "id": 16,
+   "repomind_found": true,
+   "repomind_chars": 6836,
+   "right_file_chars": 1511,
+   "keyword_files_found": false,
+   "keyword_files_chars": 17527
+  },
+  {
+   "id": 17,
+   "repomind_found": true,
+   "repomind_chars": 6657,
+   "right_file_chars": 5815,
+   "keyword_files_found": true,
+   "keyword_files_chars": 29805
+  },
+  {
+   "id": 18,
+   "repomind_found": false,
+   "repomind_chars": 5738,
+   "right_file_chars": 5815,
+   "keyword_files_found": false,
+   "keyword_files_chars": 21756
+  },
+  {
+   "id": 19,
+   "repomind_found": true,
+   "repomind_chars": 6392,
+   "right_file_chars": 3654,
+   "keyword_files_found": true,
+   "keyword_files_chars": 23707
+  },
+  {
+   "id": 20,
+   "repomind_found": true,
+   "repomind_chars": 8296,
+   "right_file_chars": 11374,
+   "keyword_files_found": true,
+   "keyword_files_chars": 27747
+  },
+  {
+   "id": 21,
+   "repomind_found": true,
+   "repomind_chars": 7065,
+   "right_file_chars": 4034,
+   "keyword_files_found": true,
+   "keyword_files_chars": 24551
+  },
+  {
+   "id": 22,
+   "repomind_found": true,
+   "repomind_chars": 6736,
+   "right_file_chars": 3333,
+   "keyword_files_found": true,
+   "keyword_files_chars": 33216
+  },
+  {
+   "id": 23,
+   "repomind_found": true,
+   "repomind_chars": 6563,
+   "right_file_chars": 1441,
+   "keyword_files_found": true,
+   "keyword_files_chars": 30102
+  },
+  {
+   "id": 24,
+   "repomind_found": true,
+   "repomind_chars": 4395,
+   "right_file_chars": 3639,
+   "keyword_files_found": true,
+   "keyword_files_chars": 3639
+  },
+  {
+   "id": 25,
+   "repomind_found": true,
+   "repomind_chars": 7151,
+   "right_file_chars": 7004,
+   "keyword_files_found": true,
+   "keyword_files_chars": 23818
+  },
+  {
+   "id": 26,
+   "repomind_found": true,
+   "repomind_chars": 6084,
+   "right_file_chars": 5986,
+   "keyword_files_found": true,
+   "keyword_files_chars": 19651
+  },
+  {
+   "id": 27,
+   "repomind_found": true,
+   "repomind_chars": 6007,
+   "right_file_chars": 4703,
+   "keyword_files_found": true,
+   "keyword_files_chars": 23293
+  },
+  {
+   "id": 28,
+   "repomind_found": true,
+   "repomind_chars": 5574,
+   "right_file_chars": 411,
+   "keyword_files_found": true,
+   "keyword_files_chars": 18089
+  },
+  {
+   "id": 29,
+   "repomind_found": true,
+   "repomind_chars": 5256,
+   "right_file_chars": 3639,
+   "keyword_files_found": false,
+   "keyword_files_chars": 20352
+  },
+  {
+   "id": 30,
+   "repomind_found": true,
+   "repomind_chars": 6565,
+   "right_file_chars": 3602,
+   "keyword_files_found": true,
+   "keyword_files_chars": 25271
+  },
+  {
+   "id": 31,
+   "repomind_found": true,
+   "repomind_chars": 5868,
+   "right_file_chars": 4417,
+   "keyword_files_found": false,
+   "keyword_files_chars": 34935
+  },
+  {
+   "id": 32,
+   "repomind_found": true,
+   "repomind_chars": 5487,
+   "right_file_chars": 7004,
+   "keyword_files_found": true,
+   "keyword_files_chars": 7247
+  },
+  {
+   "id": 33,
+   "repomind_found": true,
+   "repomind_chars": 7683,
+   "right_file_chars": 6708,
+   "keyword_files_found": true,
+   "keyword_files_chars": 25244
+  },
+  {
+   "id": 34,
+   "repomind_found": true,
+   "repomind_chars": 6745,
+   "right_file_chars": 4034,
+   "keyword_files_found": true,
+   "keyword_files_chars": 34949
+  },
+  {
+   "id": 35,
+   "repomind_found": true,
+   "repomind_chars": 5792,
+   "right_file_chars": 4703,
+   "keyword_files_found": true,
+   "keyword_files_chars": 33632
+  },
+  {
+   "id": 36,
+   "repomind_found": true,
+   "repomind_chars": 5610,
+   "right_file_chars": 1864,
+   "keyword_files_found": true,
+   "keyword_files_chars": 23085
+  },
+  {
+   "id": 37,
+   "repomind_found": false,
+   "repomind_chars": 7169,
+   "right_file_chars": 2869,
+   "keyword_files_found": true,
+   "keyword_files_chars": 27478
+  },
+  {
+   "id": 38,
+   "repomind_found": true,
+   "repomind_chars": 7944,
+   "right_file_chars": 6645,
+   "keyword_files_found": true,
+   "keyword_files_chars": 23459
+  },
+  {
+   "id": 39,
+   "repomind_found": true,
+   "repomind_chars": 5740,
+   "right_file_chars": 5815,
+   "keyword_files_found": true,
+   "keyword_files_chars": 26197
+  },
+  {
+   "id": 40,
+   "repomind_found": true,
+   "repomind_chars": 7355,
+   "right_file_chars": 11374,
+   "keyword_files_found": true,
+   "keyword_files_chars": 31127
+  },
+  {
+   "id": 41,
+   "repomind_found": true,
+   "repomind_chars": 6184,
+   "right_file_chars": 11374,
+   "keyword_files_found": true,
+   "keyword_files_chars": 18924
+  },
+  {
+   "id": 42,
+   "repomind_found": true,
+   "repomind_chars": 4631,
+   "right_file_chars": 2010,
+   "keyword_files_found": true,
+   "keyword_files_chars": 16334
+  },
+  {
+   "id": 43,
+   "repomind_found": true,
+   "repomind_chars": 7551,
+   "right_file_chars": 5688,
+   "keyword_files_found": true,
+   "keyword_files_chars": 26868
+  },
+  {
+   "id": 44,
+   "repomind_found": true,
+   "repomind_chars": 5843,
+   "right_file_chars": 820,
+   "keyword_files_found": true,
+   "keyword_files_chars": 20326
+  },
+  {
+   "id": 45,
+   "repomind_found": true,
+   "repomind_chars": 5482,
+   "right_file_chars": 1310,
+   "keyword_files_found": true,
+   "keyword_files_chars": 15867
+  },
+  {
+   "id": 46,
+   "repomind_found": true,
+   "repomind_chars": 4957,
+   "right_file_chars": 4891,
+   "keyword_files_found": true,
+   "keyword_files_chars": 28086
+  },
+  {
+   "id": 47,
+   "repomind_found": true,
+   "repomind_chars": 3534,
+   "right_file_chars": 862,
+   "keyword_files_found": true,
+   "keyword_files_chars": 26845
+  },
+  {
+   "id": 48,
+   "repomind_found": true,
+   "repomind_chars": 4752,
+   "right_file_chars": 953,
+   "keyword_files_found": true,
+   "keyword_files_chars": 20143
+  }
+ ]
+}

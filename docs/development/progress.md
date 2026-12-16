@@ -518,3 +518,66 @@ Not verified:
 - Antigravity connection.
 - Claude Code reconnection to the fixed MCP server.
 - Network-disconnected run (MCP uses offline model loading).
+
+### 2026-12-16 — 3D embedding view
+
+- Scope change: the maintainer wants one 3D screen instead of
+  the full dashboard. Dashboard Batches B–D are on hold.
+- Added `repomind visualize` (NumPy PCA, one offline HTML page
+  in `.repomind/`): `intelligence/projection.py`,
+  `projection.html`, `commands/visualize.py`,
+  `tests/integration/test_visualize.py`; edited `cli.py` and
+  `pyproject.toml` (package data).
+- Actual validation: 193 tests passed; 503 points rendered for
+  this repository in a headless browser screenshot.
+- Not verified: mouse and keyboard interaction, installed wheel.
+- Next: maintainer review; measuring token savings was proposed.
+
+### 2026-12-16 — Open-source release preparation
+
+Plan: `docs/development/release-plan.md`.
+
+Done:
+- Moved development notes to `docs/development/`; removed the
+  agent prompt file and `PRODUCT.md`.
+- Added leak tests; excluded more secret file names.
+- Added retrieval, context and performance benchmarks with raw
+  results, and the Claude Code comparison script.
+- Added MIT license, package metadata, CI workflow, README, docs.
+
+Actual validation:
+- 199 tests passed in the checkout and in a clean copy with a new
+  virtual environment; 198 passed with an empty model cache.
+- Wheel installed in a fresh environment: index, search, refresh,
+  visualize, deps and 12 MCP tools worked.
+- Secret check: pattern scan of Git history only, no matches.
+
+Not verified:
+- CI (never run), Linux, macOS, Python 3.12.
+- `run_agent_ab.py` (dry run only; maintainer runs it).
+- The README `claude mcp add` command.
+- Offline use with the network disconnected; Antigravity.
+
+Deliberately not done:
+- Ranking was not tuned on the benchmark questions.
+- No second repository benchmark; no PyPI name check.
+
+Scrapy comparison (10 questions, Claude Sonnet 5.5): with RepoMind, total
+input tokens were about 9% higher; both setups named the expected file 10/10.
+No token saving shown. Tool calls were not recorded. Scrapy index: 9,920
+chunks in 1601 s on this laptop.
+
+Next: maintainer runs the comparison and a full secret scan,
+reviews, commits and pushes.
+
+### 2026-12-16 — Release commit
+
+- Added a Claude Code skill and project rule (`skills/repomind/`),
+  architecture diagrams, and a rewritten README.
+- A connected server alone was not used by Claude Code; asking directly was
+  needed. No token saving is proven.
+- `claude -p` benchmark runs did not load `CLAUDE.md` on this machine; cause
+  unknown. Loading the rule from `CLAUDE.md` is untested.
+- 199 tests passed before the commit. CI result is not yet checked here.
+
+Next: check CI, then repeat the agent comparison with several runs per setup.

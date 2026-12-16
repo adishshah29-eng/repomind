@@ -2,7 +2,7 @@
 
 ## 1. Start every session
 
-- Read `CONTEXT.md` and `progress.md` before planning or editing.
+- Read `docs/development/CONTEXT.md` and `docs/development/progress.md` before planning or editing.
 - Inspect `git status --short`, `git log -5 --oneline`,
   `pyproject.toml`, and the relevant source files and tests.
 - Verify the current folder structure and phase.
@@ -25,7 +25,7 @@ Default to a teaching workflow:
 4. Explain important logic and design trade-offs in simple language.
 5. Run or provide the appropriate tests and clearly distinguish
    actual results from expected output.
-6. Update `progress.md` with the outcome, limitations, and next task.
+6. Update `docs/development/progress.md` with the outcome, limitations, and next task.
 7. Suggest a conventional Git commit message;
    commit only when authorized.
 
@@ -102,7 +102,7 @@ Use the `chunks` command only if Phase 2 is present.
 Reinstall when dependencies or package layout change;
 otherwise it is usually unnecessary.
 
-Before ending a task, record the following in `progress.md`:
+Before ending a task, record the following in `docs/development/progress.md`:
 
 - Changed files
 - Tests actually run
@@ -114,7 +114,7 @@ Before ending a task, record the following in `progress.md`:
 
 Update its folder tree when the layout changes.
 
-Update `CONTEXT.md` only for durable project decisions.
+Update `docs/development/CONTEXT.md` only for durable project decisions.
 
 Update `AGENTS.md` only for lasting workflow changes.
 

@@ -1,0 +1,20 @@
+{
+ "repository": "a private repository (name, questions and answers not published)",
+ "model": "claude-sonnet-5-5",
+ "questions": 10,
+ "without_repomind": {
+  "input_tokens": 1746444,
+  "used_repomind": 0,
+  "named_expected_file": 8
+ },
+ "connected_not_used": {
+  "input_tokens": 1606092,
+  "used_repomind": 0,
+  "named_expected_file": 9
+ },
+ "told_to_use": {
+  "input_tokens": 1615018,
+  "used_repomind": 10,
+  "named_expected_file": 10
+ }
+}

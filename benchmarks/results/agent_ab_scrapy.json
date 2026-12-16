@@ -1,0 +1,256 @@
+{
+ "measured_at": "2026-12-16T12:56:44.008367+00:00",
+ "commit": "d890731bd74d2da560df5d1e77e7004400fc1e82",
+ "repository": "scrapy",
+ "model": "claude-sonnet-5-5",
+ "totals": {
+  "without_repomind": {
+   "runs": 10,
+   "total_input_tokens": 1076740,
+   "total_output_tokens": 7979,
+   "total_cost_usd": 0.6274390999999999,
+   "failed": 0,
+   "named_expected_file": 10,
+   "median_input_tokens": 107572.5,
+   "median_output_tokens": 855.0,
+   "median_turns": 4.0,
+   "median_cost_usd": 0.05814645,
+   "median_seconds": 9.019
+  },
+  "with_repomind": {
+   "runs": 10,
+   "total_input_tokens": 1173390,
+   "total_output_tokens": 8161,
+   "total_cost_usd": 0.5431124999999999,
+   "failed": 0,
+   "named_expected_file": 10,
+   "median_input_tokens": 114886.0,
+   "median_output_tokens": 684.0,
+   "median_turns": 4.0,
+   "median_cost_usd": 0.050475099999999995,
+   "median_seconds": 8.443
+  }
+ },
+ "runs": [
+  {
+   "task": 1,
+   "arm": "without_repomind",
+   "failed": false,
+   "input_tokens": 121043,
+   "output_tokens": 1089,
+   "turns": 4,
+   "cost_usd": 0.15214629999999998,
+   "seconds": 10.876,
+   "names_expected_file": true
+  },
+  {
+   "task": 1,
+   "arm": "with_repomind",
+   "failed": false,
+   "input_tokens": 102963,
+   "output_tokens": 1368,
+   "turns": 4,
+   "cost_usd": 0.08050650000000001,
+   "seconds": 11.994,
+   "names_expected_file": true
+  },
+  {
+   "task": 2,
+   "arm": "with_repomind",
+   "failed": false,
+   "input_tokens": 126704,
+   "output_tokens": 762,
+   "turns": 4,
+   "cost_usd": 0.0557995,
+   "seconds": 12.521,
+   "names_expected_file": true
+  },
+  {
+   "task": 2,
+   "arm": "without_repomind",
+   "failed": false,
+   "input_tokens": 132276,
+   "output_tokens": 1037,
+   "turns": 6,
+   "cost_usd": 0.07202739999999999,
+   "seconds": 11.134,
+   "names_expected_file": true
+  },
+  {
+   "task": 3,
+   "arm": "without_repomind",
+   "failed": false,
+   "input_tokens": 87865,
+   "output_tokens": 372,
+   "turns": 3,
+   "cost_usd": 0.0266125,
+   "seconds": 5.07,
+   "names_expected_file": true
+  },
+  {
+   "task": 3,
+   "arm": "with_repomind",
+   "failed": false,
+   "input_tokens": 152785,
+   "output_tokens": 669,
+   "turns": 5,
+   "cost_usd": 0.0440966,
+   "seconds": 10.75,
+   "names_expected_file": true
+  },
+  {
+   "task": 4,
+   "arm": "with_repomind",
+   "failed": false,
+   "input_tokens": 105565,
+   "output_tokens": 607,
+   "turns": 3,
+   "cost_usd": 0.07354279999999999,
+   "seconds": 6.465,
+   "names_expected_file": true
+  },
+  {
+   "task": 4,
+   "arm": "without_repomind",
+   "failed": false,
+   "input_tokens": 128737,
+   "output_tokens": 767,
+   "turns": 4,
+   "cost_usd": 0.057722,
+   "seconds": 8.991,
+   "names_expected_file": true
+  },
+  {
+   "task": 5,
+   "arm": "without_repomind",
+   "failed": false,
+   "input_tokens": 89971,
+   "output_tokens": 983,
+   "turns": 4,
+   "cost_usd": 0.043272000000000005,
+   "seconds": 9.087,
+   "names_expected_file": true
+  },
+  {
+   "task": 5,
+   "arm": "with_repomind",
+   "failed": false,
+   "input_tokens": 89378,
+   "output_tokens": 1037,
+   "turns": 4,
+   "cost_usd": 0.0402622,
+   "seconds": 8.497,
+   "names_expected_file": true
+  },
+  {
+   "task": 6,
+   "arm": "with_repomind",
+   "failed": false,
+   "input_tokens": 124207,
+   "output_tokens": 600,
+   "turns": 4,
+   "cost_usd": 0.046745999999999996,
+   "seconds": 8.389,
+   "names_expected_file": true
+  },
+  {
+   "task": 6,
+   "arm": "without_repomind",
+   "failed": false,
+   "input_tokens": 133874,
+   "output_tokens": 807,
+   "turns": 5,
+   "cost_usd": 0.0643258,
+   "seconds": 9.047,
+   "names_expected_file": true
+  },
+  {
+   "task": 7,
+   "arm": "without_repomind",
+   "failed": false,
+   "input_tokens": 62976,
+   "output_tokens": 397,
+   "turns": 2,
+   "cost_usd": 0.0416741,
+   "seconds": 4.336,
+   "names_expected_file": true
+  },
+  {
+   "task": 7,
+   "arm": "with_repomind",
+   "failed": false,
+   "input_tokens": 90252,
+   "output_tokens": 577,
+   "turns": 3,
+   "cost_usd": 0.0377893,
+   "seconds": 7.566,
+   "names_expected_file": true
+  },
+  {
+   "task": 8,
+   "arm": "with_repomind",
+   "failed": false,
+   "input_tokens": 126801,
+   "output_tokens": 699,
+   "turns": 4,
+   "cost_usd": 0.0542042,
+   "seconds": 8.368,
+   "names_expected_file": true
+  },
+  {
+   "task": 8,
+   "arm": "without_repomind",
+   "failed": false,
+   "input_tokens": 134840,
+   "output_tokens": 960,
+   "turns": 4,
+   "cost_usd": 0.0688306,
+   "seconds": 9.284,
+   "names_expected_file": true
+  },
+  {
+   "task": 9,
+   "arm": "without_repomind",
+   "failed": false,
+   "input_tokens": 94102,
+   "output_tokens": 903,
+   "turns": 5,
+   "cost_usd": 0.058570899999999995,
+   "seconds": 7.803,
+   "names_expected_file": true
+  },
+  {
+   "task": 9,
+   "arm": "with_repomind",
+   "failed": false,
+   "input_tokens": 164322,
+   "output_tokens": 1266,
+   "turns": 7,
+   "cost_usd": 0.0710986,
+   "seconds": 12.926,
+   "names_expected_file": true
+  },
+  {
+   "task": 10,
+   "arm": "with_repomind",
+   "failed": false,
+   "input_tokens": 90413,
+   "output_tokens": 576,
+   "turns": 3,
+   "cost_usd": 0.0390668,
+   "seconds": 7.181,
+   "names_expected_file": true
+  },
+  {
+   "task": 10,
+   "arm": "without_repomind",
+   "failed": false,
+   "input_tokens": 91056,
+   "output_tokens": 664,
+   "turns": 3,
+   "cost_usd": 0.0422575,
+   "seconds": 6.449,
+   "names_expected_file": true
+  }
+ ]
+}

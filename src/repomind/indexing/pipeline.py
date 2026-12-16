@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from contextlib import closing
 from collections.abc import Callable
 
+from repomind.core.versions import CHUNKING_VERSION
 from repomind.scanner import scan_repository
 
 from repomind.embeddings import EmbeddingProvider
@@ -22,9 +23,6 @@ from .files import (
     read_source,
     store_source
 )
-
-
-CHUNKING_VERSION = 1
 
 
 ProgressCallback = Callable[

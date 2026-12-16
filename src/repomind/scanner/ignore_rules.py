@@ -30,6 +30,11 @@ SENSITIVE_FILES = {
     ".pypirc",
     "credentials.json",
     "secrets.json",
+    "secrets.yaml",
+    "secrets.yml",
+    "secrets.toml",
+    ".netrc",
+    "id_ecdsa",
     "id_rsa",
     "id_ed25519",
 }

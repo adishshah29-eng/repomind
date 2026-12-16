@@ -4,7 +4,7 @@ import time
 
 from repomind.embeddings import EmbeddingProvider
 
-from repomind.indexing.pipeline import CHUNKING_VERSION
+from repomind.core.versions import CHUNKING_VERSION
 
 from repomind.storage import (
     VECTOR_FORMAT,
