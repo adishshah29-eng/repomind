@@ -23,6 +23,15 @@ from .vector_store import (
     insert_embedding
 )
 
+from .vector_store import (
+    VECTOR_FORMAT,
+    VectorRecord,
+    serialize_vector,
+    deserialize_vector,
+    insert_embedding,
+    iter_vector_batches,
+    read_chunk
+)
 
 __all__ = [
     "connect_database",
@@ -41,4 +50,8 @@ __all__ = [
     "serialize_vector",
     "deserialize_vector",
     "insert_embedding",
+
+    "VectorRecord",
+    "iter_vector_batches",
+    "read_chunk",
 ]

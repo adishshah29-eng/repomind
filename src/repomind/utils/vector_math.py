@@ -50,3 +50,71 @@ def cosine_similarity(
     return float(
         np.clip(similarity, -1.0, 1.0)
     )
+
+def cosine_similarity_batch(
+    query_vector: ArrayLike,
+    document_vectors: ArrayLike
+) -> np.ndarray:
+    """Compare one query against multiple document vectors."""
+
+    query = np.asarray(
+        query_vector,
+        dtype=np.float64
+    )
+
+    documents = np.asarray(
+        document_vectors,
+        dtype=np.float64
+    )
+
+    if query.ndim != 1:
+
+        raise ValueError(
+            "Query must be one-dimensional."
+        )
+
+    if documents.ndim != 2:
+
+        raise ValueError(
+            "Document vectors must form a matrix."
+        )
+
+    if documents.shape[1] != query.shape[0]:
+
+        raise ValueError(
+            "Query and document dimensions do not match."
+        )
+
+    if not (
+        np.all(np.isfinite(query))
+        and np.all(np.isfinite(documents))
+    ):
+
+        raise ValueError(
+            "Vectors contain invalid values."
+        )
+
+    query_norm = np.linalg.norm(query)
+
+    document_norms = np.linalg.norm(
+        documents,
+        axis=1
+    )
+
+    if query_norm == 0 or np.any(document_norms == 0):
+
+        raise ValueError(
+            "Cosine similarity cannot use zero vectors."
+        )
+
+    dot_products = documents @ query
+
+    similarities = dot_products / (
+        document_norms * query_norm
+    )
+
+    return np.clip(
+        similarities,
+        -1.0,
+        1.0
+    )   

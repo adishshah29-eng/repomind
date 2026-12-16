@@ -18,6 +18,8 @@ from repomind.commands.index import (
     status
 )
 
+from repomind.commands.search import search
+
 app = typer.Typer(
     name="repomind",
     help="Local codebase intelligence for AI agents.",
@@ -44,20 +46,17 @@ def main(
 # Register commands.
 
 app.command("doctor")(doctor)
-
 app.command("scan")(scan)
-
 app.command("chunks")(inspect_chunks)
 
 app.command("model-setup")(model_setup)
-
 app.command("embed-demo")(embed_demo)
 
 app.command("init")(init)
-
 app.command("index")(index)
-
 app.command("status")(status)
+
+app.command("search")(search)
 
 if __name__ == "__main__":
     app()

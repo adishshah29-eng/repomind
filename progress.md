@@ -462,3 +462,98 @@ Phase 5 — Semantic Repository Retrieval.
 Implement query embedding, stored vector retrieval,
 cosine similarity ranking, top-K results and source
 freshness verification.
+
+### Phase 4 — Verified Results
+
+- Full test suite: 48 passed
+- Test duration: 1.62 seconds
+- Indexed files: 44
+- Total chunks: 194
+- Stored embeddings: 194
+- Skipped files: 0
+- Database size: 0.59 MiB
+- Embedding dimensions: 384
+- Vector format: float32-le
+- Repository indexing: Verified
+- Persistent database status: Verified
+- Offline full rebuild: Not explicitly confirmed
+
+### Phase 5 — Semantic Repository Retrieval
+
+#### Objective
+
+Implement natural-language retrieval against persistent
+repository embeddings without regenerating document vectors.
+
+#### Files created
+
+- src/repomind/retrieval/__init__.py
+- src/repomind/retrieval/models.py
+- src/repomind/retrieval/semantic.py
+- src/repomind/retrieval/freshness.py
+- src/repomind/commands/search.py
+- tests/unit/test_retrieval.py
+- tests/integration/test_search.py
+
+#### Files modified
+
+- src/repomind/storage/vector_store.py
+- src/repomind/storage/__init__.py
+- src/repomind/utils/vector_math.py
+- src/repomind/cli.py
+- progress.md
+
+#### Architecture decisions
+
+- Exact cosine similarity retrieval.
+- NumPy batch vectorization.
+- Bounded vector batch processing.
+- Default vector batch size: 256.
+- Top-K ranking using a min-heap.
+- Read-only SQLite connections.
+- Consistent database read transaction.
+- Embedding model compatibility validation.
+- Source freshness verification using SHA-256.
+- Source eligibility verification.
+- Per-search source hash caching.
+- Structured search response models.
+- Human-readable CLI and JSON output.
+- Retrieve full source content only for final results.
+
+#### CLI introduced
+
+repomind search "query"
+repomind search "query" --top-k 5
+repomind search "query" --show-content
+repomind search "query" --json
+repomind search "query" --path <repository>
+
+#### Validation
+
+- Retrieval unit tests: [actual result]
+- Retrieval integration tests: [actual result]
+- Full test suite: [actual result]
+- Real repository search: [actual result]
+- Search latency: [actual measurement]
+- JSON output: [actual result]
+- Stale source detection: [actual result]
+
+#### Known limitations
+
+- Exact vector search scales linearly with vector count.
+- No approximate nearest-neighbor index.
+- No keyword or symbol search yet.
+- No hybrid ranking.
+- No incremental indexing.
+- New and changed files require index refresh.
+- Freshness checks cover competitive search candidates.
+- Source files may change after verification.
+- Exact embedding model artifact revision is not tracked.
+- No production retrieval benchmark.
+
+#### Next task
+
+Phase 6 — Hybrid Retrieval.
+
+Introduce SQLite FTS5 keyword retrieval, BM25,
+symbol search and Reciprocal Rank Fusion.
