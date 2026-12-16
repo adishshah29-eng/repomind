@@ -19,7 +19,7 @@ a README where every claim is backed by a reproducible measurement.
 
 ## Starting point (verified 2026-12-16)
 
-- 193 tests pass. Last commit: `23ec5cf`.
+- 193 tests pass. Last commit: `162eb07`.
 - Uncommitted: the `repomind visualize` 3D view and `PRODUCT.md`.
 - Remote: `github.com/adishshah29-eng/repomind`.
 - Missing: `LICENSE`, CI, `benchmarks/` content, `docs/` content,

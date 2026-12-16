@@ -49,7 +49,7 @@ code; the Claude Code comparisons were run on scrapy and on a private
 repository.
 
 <!-- results:start -->
-Measured on commit `23ec5cf` of this repository (74 files, 481 chunks), on Windows-10-10.0.26300-SP0, Intel64 Family 6 Model 142 Stepping 10, GenuineIntel (8 logical CPUs, 7.8 GiB RAM), CPU only, model `BAAI/bge-small-en-v1.5`.
+Measured on commit `162eb07` of this repository (74 files, 481 chunks), on Windows-10-10.0.26300-SP0, Intel64 Family 6 Model 142 Stepping 10, GenuineIntel (8 logical CPUs, 7.8 GiB RAM), CPU only, model `BAAI/bge-small-en-v1.5`.
 
 ### Finding the right code (48 questions)
 
