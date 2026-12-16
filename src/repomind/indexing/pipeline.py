@@ -1,23 +1,11 @@
 from pathlib import Path
-from hashlib import sha256
 from datetime import datetime, timezone
 from contextlib import closing
-from dataclasses import replace
 from collections.abc import Callable
 
 from repomind.scanner import scan_repository
 
-from repomind.scanner.repository import MAX_FILE_SIZE
-
-from repomind.scanner.ignore_rules import (
-    is_link_or_junction
-)
-
-from repomind.chunker import chunk_file
-
-from repomind.embeddings import (
-    EmbeddingProvider
-)
+from repomind.embeddings import EmbeddingProvider
 
 from repomind.storage import (
     VECTOR_FORMAT,
@@ -26,11 +14,13 @@ from repomind.storage import (
     get_database_path,
     initialize_schema,
     validate_schema,
-    insert_file,
-    insert_chunk,
-    insert_embedding,
     save_index_metadata,
     get_index_status
+)
+
+from .files import (
+    read_source,
+    store_source
 )
 
 
@@ -49,7 +39,7 @@ def build_index(
     rebuild: bool = False,
     on_progress: ProgressCallback | None = None
 ) -> IndexStatus:
-    """Build a persistent index for a local repository."""
+    """Build or completely rebuild a repository index."""
 
     root = root.resolve()
 
@@ -76,7 +66,6 @@ def build_index(
         connect_database(root)
     ) as connection:
 
-        # One transaction protects the entire build.
         with connection:
 
             connection.execute(
@@ -97,7 +86,7 @@ def build_index(
 
                 raise RuntimeError(
                     "Repository is already indexed. "
-                    "Use 'repomind index' to rebuild it."
+                    "Use 'repomind index' to refresh it."
                 )
 
             if rebuild and not existing_index:
@@ -107,8 +96,6 @@ def build_index(
                     "Run 'repomind init' first."
                 )
 
-            # Phase 4 uses a full rebuild.
-            # Foreign keys remove dependent records.
             connection.execute(
                 "DELETE FROM files"
             )
@@ -124,109 +111,23 @@ def build_index(
                 start=1
             ):
 
-                full_path = root / file.path
+                source = read_source(
+                    root,
+                    file
+                )
 
-                if (
-                    is_link_or_junction(full_path)
-                    or not full_path.resolve().is_relative_to(root)
-                ):
-
-                    raise RuntimeError(
-                        f"Unsafe source path: {file.path}"
-                    )
-
-                with full_path.open("rb") as source:
-
-                    raw_content = source.read(
-                        MAX_FILE_SIZE + 1
-                    )
-
-                if len(raw_content) > MAX_FILE_SIZE:
-
-                    raise RuntimeError(
-                        f"File exceeded size limit "
-                        f"during indexing: {file.path}"
-                    )
-
-                try:
-
-                    content = raw_content.decode(
-                        "utf-8-sig"
-                    )
-
-                except UnicodeDecodeError:
+                if source is None:
 
                     skipped_files += 1
 
-                    if on_progress:
+                else:
 
-                        on_progress(
-                            number,
-                            total_files,
-                            file.path
-                        )
-
-                    continue
-
-                if "\x00" in content:
-
-                    skipped_files += 1
-
-                    if on_progress:
-
-                        on_progress(
-                            number,
-                            total_files,
-                            file.path
-                        )
-
-                    continue
-
-                content_hash = sha256(
-                    raw_content
-                ).hexdigest()
-
-                actual_file = replace(
-                    file,
-                    size=len(raw_content)
-                )
-
-                insert_file(
-                    connection,
-                    actual_file,
-                    content_hash
-                )
-
-                chunks = chunk_file(
-                    file_path=file.path,
-                    language=file.language,
-                    content=content
-                )
-
-                if chunks:
-
-                    vectors = provider.embed_documents(
-                        chunk.embedding_text
-                        for chunk in chunks
+                    store_source(
+                        connection=connection,
+                        source=source,
+                        provider=provider,
+                        dimensions=dimensions
                     )
-
-                    for chunk, vector in zip(
-                        chunks,
-                        vectors,
-                        strict=True
-                    ):
-
-                        insert_chunk(
-                            connection,
-                            chunk
-                        )
-
-                        insert_embedding(
-                            connection,
-                            chunk.id,
-                            vector,
-                            dimensions
-                        )
 
                 if on_progress:
 
@@ -236,21 +137,21 @@ def build_index(
                         file.path
                     )
 
-            indexed_at = datetime.now(
-                timezone.utc
-            ).isoformat()
-
             save_index_metadata(
                 connection=connection,
                 model_name=provider.model_name,
                 dimensions=dimensions,
                 vector_format=VECTOR_FORMAT,
                 chunking_version=CHUNKING_VERSION,
-                indexed_at=indexed_at,
+                indexed_at=datetime.now(
+                    timezone.utc
+                ).isoformat(),
                 skipped_files=skipped_files
             )
 
-            status = get_index_status(connection)
+            status = get_index_status(
+                connection
+            )
 
             if status.chunks != status.embeddings:
 

@@ -19,7 +19,8 @@ from repomind.embeddings import (
 
 from repomind.indexing import (
     build_index,
-    read_index_status
+    read_index_status,
+    refresh_index
 )
 
 from repomind.storage import (
@@ -28,7 +29,6 @@ from repomind.storage import (
 )
 
 from repomind.utils.console import console
-
 
 def display_status(
     root: Path,
@@ -84,15 +84,18 @@ def display_status(
 
 def execute_indexing(
     path: Path,
-    rebuild: bool
+    rebuild: bool,
+    incremental: bool = False
 ) -> None:
-    """Run the indexing pipeline with terminal progress."""
+    """Run full or incremental repository indexing."""
 
     start_time = time.perf_counter()
 
     provider = create_embedding_provider(
         offline=True
     )
+
+    incremental_result = None
 
     try:
 
@@ -120,15 +123,31 @@ def execute_indexing(
                     task,
                     completed=completed,
                     total=total,
-                    description="Indexing files"
+                    description=(
+                        "Checking repository files"
+                        if incremental
+                        else "Indexing repository"
+                    )
                 )
 
-            status = build_index(
-                root=path,
-                provider=provider,
-                rebuild=rebuild,
-                on_progress=update
-            )
+            if incremental:
+
+                incremental_result = refresh_index(
+                    root=path,
+                    provider=provider,
+                    on_progress=update
+                )
+
+                status = incremental_result.status
+
+            else:
+
+                status = build_index(
+                    root=path,
+                    provider=provider,
+                    rebuild=rebuild,
+                    on_progress=update
+                )
 
             progress.update(
                 task,
@@ -145,9 +164,72 @@ def execute_indexing(
             elapsed
         )
 
-        console.print(
-            "\n[green]Repository indexed successfully.[/green]"
-        )
+        if incremental_result is not None:
+
+            table = Table(
+                title="Incremental Indexing Summary"
+            )
+
+            table.add_column("Property")
+            table.add_column("Value")
+
+            rows = [
+                (
+                    "Added files",
+                    str(incremental_result.added_files)
+                ),
+                (
+                    "Modified files",
+                    str(incremental_result.modified_files)
+                ),
+                (
+                    "Removed files",
+                    str(incremental_result.removed_files)
+                ),
+                (
+                    "Unchanged files",
+                    str(incremental_result.unchanged_files)
+                ),
+                (
+                    "Skipped files",
+                    str(incremental_result.skipped_files)
+                ),
+                (
+                    "Generated embeddings",
+                    str(incremental_result.generated_embeddings)
+                ),
+                (
+                    "Reused embeddings",
+                    str(incremental_result.reused_embeddings)
+                )
+            ]
+
+            for key, value in rows:
+
+                table.add_row(
+                    key,
+                    value
+                )
+
+            console.print(table)
+
+            if incremental_result.changed_files == 0:
+
+                console.print(
+                    "\n[green]No indexed source changes detected.[/green]"
+                )
+
+            else:
+
+                console.print(
+                    "\n[green]Repository index updated successfully.[/green]"
+                )
+
+        else:
+
+            console.print(
+                "\n[green]Repository indexed successfully.[/green]"
+            )
 
     except Exception as error:
 
@@ -181,15 +263,21 @@ def index(
         exists=True,
         file_okay=False,
         resolve_path=True
+    ),
+
+    rebuild: bool = typer.Option(
+        False,
+        "--rebuild",
+        help="Force a complete repository rebuild."
     )
 ):
-    """Rebuild an existing repository index."""
+    """Incrementally update an existing repository index."""
 
     execute_indexing(
         path=path,
-        rebuild=True
+        rebuild=rebuild,
+        incremental=not rebuild
     )
-
 
 def status(
     path: Path = typer.Argument(

@@ -557,3 +557,34 @@ Phase 6 — Hybrid Retrieval.
 
 Introduce SQLite FTS5 keyword retrieval, BM25,
 symbol search and Reciprocal Rank Fusion.
+
+#### Phase 7 — Final Validation
+
+- Incremental integration tests: 21 passed
+- Complete test suite: 140 passed
+- File additions: Verified
+- File modifications: Verified
+- File deletions: Verified
+- File renaming: Verified
+- Ignore rule synchronization: Verified
+- Embedding reuse: Verified
+- Embedding byte preservation: Verified
+- FTS5 synchronization: Verified
+- Transaction rollback: Verified
+- Database integrity: Verified
+- Import regression tests: Passed
+
+#### Measured performance
+
+- Historical full rebuild: 51.11 seconds
+- Incremental refresh: 13.93 seconds
+- Unchanged refresh: 0.86 seconds
+- Unchanged embedding reuse: 100%
+
+#### Status
+
+Phase 7 completed.
+
+#### Next milestone
+
+Phase 8 — MCP Server Integration.

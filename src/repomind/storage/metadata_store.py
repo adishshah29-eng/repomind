@@ -165,3 +165,37 @@ def get_index_status(
         indexed_at=row["indexed_at"],
         skipped_files=row["skipped_files"]
     )
+
+def get_file_hashes(
+    connection: sqlite3.Connection
+) -> dict[str, str]:
+    """Return indexed file paths and their stored hashes."""
+
+    rows = connection.execute(
+        """
+        SELECT
+            path,
+            content_hash
+        FROM files
+        """
+    ).fetchall()
+
+    return {
+        row["path"]: row["content_hash"]
+        for row in rows
+    }
+
+
+def delete_indexed_file(
+    connection: sqlite3.Connection,
+    file_path: str
+) -> None:
+    """Remove a file and its dependent index records."""
+
+    connection.execute(
+        """
+        DELETE FROM files
+        WHERE path = ?
+        """,
+        (file_path,)
+    )    
