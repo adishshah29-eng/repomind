@@ -369,3 +369,96 @@ not a production retrieval benchmark.
 #### Next milestone
 
 Phase 4 — Persistent Vector Storage and Repository Indexing.
+
+### 2026-12-16 — Phase 4: Persistent Storage and Indexing
+
+#### Objective
+
+Build a persistent repository indexing system that combines
+the scanner, parser, chunker, local embedding provider
+and SQLite storage.
+
+#### Files created
+
+- src/repomind/storage/__init__.py
+- src/repomind/storage/database.py
+- src/repomind/storage/schema.py
+- src/repomind/storage/metadata_store.py
+- src/repomind/storage/vector_store.py
+- src/repomind/indexing/__init__.py
+- src/repomind/indexing/pipeline.py
+- src/repomind/commands/index.py
+- tests/unit/test_storage.py
+- tests/integration/test_indexing.py
+
+#### Files modified
+
+- src/repomind/cli.py
+- progress.md
+
+#### Architecture decisions
+
+- Use SQLite for persistent repository indexing.
+- Maintain a database per indexed repository.
+- Store embeddings as little-endian Float32 BLOBs.
+- Store source paths, symbols and inclusive line ranges.
+- Store SHA-256 file content hashes.
+- Use foreign keys and cascading deletions.
+- Record the embedding model and vector dimensions.
+- Use database schema versioning.
+- Process one file at a time.
+- Reuse the existing embedding provider interface.
+- Use transactions for atomic index replacement.
+- Preserve the previous index if a rebuild fails.
+- Keep database operations inside the storage module.
+
+#### Database structure
+
+- files
+- chunks
+- embeddings
+- index_metadata
+
+#### CLI commands introduced
+
+- repomind init
+- repomind index
+- repomind status
+
+#### Generated project data
+
+.repomind/
+    index.db
+
+#### Validation
+
+- Storage tests: [actual result]
+- Indexing integration tests: [actual result]
+- Full test suite: [actual result]
+- Indexed files: [actual count]
+- Generated chunks: [actual count]
+- Stored embeddings: [actual count]
+- Database size: [actual size]
+- Indexing duration: [actual duration]
+- Restart persistence: [actual result]
+- Offline indexing: [actual result]
+
+#### Known limitations
+
+- Index command currently performs a full rebuild.
+- Semantic repository search is not implemented yet.
+- No SQLite FTS5 keyword index yet.
+- No automatic file monitoring.
+- No tokenizer-aware chunk size enforcement.
+- Source freshness must be checked during future retrieval.
+- UTF-8-incompatible files are skipped.
+- Large repository performance is not yet benchmarked.
+- Exact model artifact revision is not yet tracked.
+
+#### Next task
+
+Phase 5 — Semantic Repository Retrieval.
+
+Implement query embedding, stored vector retrieval,
+cosine similarity ranking, top-K results and source
+freshness verification.

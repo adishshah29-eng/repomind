@@ -12,6 +12,12 @@ from repomind.commands.embeddings import (
     embed_demo
 )
 
+from repomind.commands.index import (
+    init,
+    index,
+    status
+)
+
 app = typer.Typer(
     name="repomind",
     help="Local codebase intelligence for AI agents.",
@@ -46,6 +52,12 @@ app.command("chunks")(inspect_chunks)
 app.command("model-setup")(model_setup)
 
 app.command("embed-demo")(embed_demo)
+
+app.command("init")(init)
+
+app.command("index")(index)
+
+app.command("status")(status)
 
 if __name__ == "__main__":
     app()
