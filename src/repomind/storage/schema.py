@@ -1,7 +1,7 @@
 import sqlite3
 
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 SCHEMA_STATEMENTS = (
@@ -77,11 +77,89 @@ SCHEMA_STATEMENTS = (
 
 )
 
+FTS_SCHEMA_STATEMENTS = (
+
+    """
+    CREATE VIRTUAL TABLE chunks_fts USING fts5(
+        chunk_id UNINDEXED,
+        file_path,
+        symbol,
+        content,
+        tokenize='unicode61'
+    )
+    """,
+
+    """
+    CREATE TRIGGER chunks_fts_insert
+    AFTER INSERT ON chunks
+    BEGIN
+        INSERT INTO chunks_fts (
+            chunk_id,
+            file_path,
+            symbol,
+            content
+        )
+        VALUES (
+            new.id,
+            new.file_path,
+            COALESCE(new.symbol, ''),
+            new.content
+        );
+    END
+    """,
+
+    """
+    CREATE TRIGGER chunks_fts_delete
+    AFTER DELETE ON chunks
+    BEGIN
+        DELETE FROM chunks_fts
+        WHERE chunk_id = old.id;
+    END
+    """,
+
+    """
+    CREATE TRIGGER chunks_fts_update
+    AFTER UPDATE ON chunks
+    BEGIN
+        DELETE FROM chunks_fts
+        WHERE chunk_id = old.id;
+
+        INSERT INTO chunks_fts (
+            chunk_id,
+            file_path,
+            symbol,
+            content
+        )
+        VALUES (
+            new.id,
+            new.file_path,
+            COALESCE(new.symbol, ''),
+            new.content
+        );
+    END
+    """,
+
+    """
+    INSERT INTO chunks_fts (
+        chunk_id,
+        file_path,
+        symbol,
+        content
+    )
+    SELECT
+        id,
+        file_path,
+        COALESCE(symbol, ''),
+        content
+    FROM chunks
+    """
+
+)
 
 def initialize_schema(
     connection: sqlite3.Connection
 ) -> None:
-    """Create or validate the database schema."""
+    """Create or migrate the repository index schema."""
 
     current_version = connection.execute(
         "PRAGMA user_version"
@@ -90,29 +168,37 @@ def initialize_schema(
     if current_version == SCHEMA_VERSION:
         return
 
-    if current_version != 0:
+    if current_version not in (0, 1):
 
         raise RuntimeError(
             f"Unsupported database schema version: "
             f"{current_version}"
         )
 
-    existing_tables = connection.execute(
-        """
-        SELECT name
-        FROM sqlite_master
-        WHERE type = 'table'
-          AND name NOT LIKE 'sqlite_%'
-        """
-    ).fetchall()
+    # Create the original schema for new databases.
+    if current_version == 0:
 
-    if existing_tables:
+        existing_tables = connection.execute(
+            """
+            SELECT name
+            FROM sqlite_master
+            WHERE type = 'table'
+              AND name NOT LIKE 'sqlite_%'
+            """
+        ).fetchall()
 
-        raise RuntimeError(
-            "The database contains an unknown schema."
-        )
+        if existing_tables:
 
-    for statement in SCHEMA_STATEMENTS:
+            raise RuntimeError(
+                "The database contains an unknown schema."
+            )
+
+        for statement in SCHEMA_STATEMENTS:
+
+            connection.execute(statement)
+
+    # Upgrade version 0 or version 1 to version 2.
+    for statement in FTS_SCHEMA_STATEMENTS:
 
         connection.execute(statement)
 

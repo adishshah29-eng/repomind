@@ -10,6 +10,30 @@ from repomind.scanner.ignore_rules import (
 )
 
 
+# Directories excluded during source-only searches.
+
+NON_SOURCE_DIRECTORIES = {
+    "tests",
+    "test",
+    "__tests__",
+    "docs",
+    "documentation",
+    "benchmarks",
+    "examples",
+    "fixtures",
+}
+
+
+# Documentation file extensions.
+
+DOCUMENT_EXTENSIONS = {
+    ".md",
+    ".txt",
+    ".rst",
+    ".adoc",
+}
+
+
 class SourceFreshnessChecker:
     """Verify that indexed source files remain unchanged."""
 
@@ -28,7 +52,7 @@ class SourceFreshnessChecker:
         self,
         file_path: str
     ) -> str | None:
-        """Calculate the current hash of an eligible source file."""
+        """Calculate the current hash of an eligible file."""
 
         if file_path not in self.eligible_paths:
             return None
@@ -86,3 +110,72 @@ class SourceFreshnessChecker:
             current_hash is not None
             and current_hash == indexed_hash
         )
+
+
+def is_source_path(file_path: str) -> bool:
+    """Identify likely implementation files."""
+
+    path = Path(file_path)
+
+    directory_parts = {
+        part.lower()
+        for part in path.parts[:-1]
+    }
+
+    if directory_parts & NON_SOURCE_DIRECTORIES:
+        return False
+
+    if path.suffix.lower() in DOCUMENT_EXTENSIONS:
+        return False
+
+    name = path.name.lower()
+
+    if name.startswith("test_"):
+        return False
+
+    if name.endswith("_test.py"):
+        return False
+
+    if ".test." in name or ".spec." in name:
+        return False
+
+    return True
+
+
+class CandidateFilter:
+    """Apply scope and freshness checks to search candidates."""
+
+    def __init__(
+        self,
+        root: Path,
+        source_only: bool = False
+    ):
+
+        self.freshness = SourceFreshnessChecker(root)
+
+        self.source_only = source_only
+
+        self.stale_files: set[str] = set()
+
+    def allows(
+        self,
+        file_path: str,
+        content_hash: str
+    ) -> bool:
+
+        if (
+            self.source_only
+            and not is_source_path(file_path)
+        ):
+            return False
+
+        if not self.freshness.is_fresh(
+            file_path,
+            content_hash
+        ):
+
+            self.stale_files.add(file_path)
+
+            return False
+
+        return True

@@ -32,3 +32,9 @@ class SearchResponse:
     stale_files_skipped: int
 
     duration_ms: float
+
+    mode: str = "semantic"
+
+    score_type: str = "cosine_similarity"
+
+    source_only: bool = False

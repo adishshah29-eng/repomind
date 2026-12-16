@@ -588,3 +588,46 @@ Phase 7 completed.
 #### Next milestone
 
 Phase 8 — MCP Server Integration.
+
+### Phase 8 — MCP Integration
+
+- Claude Code MCP connection verified.
+- Repository status: 64 files and 395 embeddings.
+- Real repository retrieval verified.
+- Exact symbol retrieval verified.
+- Source inspection verified.
+- MCP refresh tool: manual verification pending.
+- Antigravity integration: pending verification.
+
+### Phase 9 — Repository Intelligence
+
+- Implemented Python AST dependency extraction.
+- Implemented absolute and relative import resolution.
+- Implemented repository tree exploration.
+- Implemented internal dependency graph.
+- Implemented reverse dependency lookup.
+- Implemented transitive impact analysis.
+- Implemented circular traversal protection.
+- Added tree and deps CLI commands.
+- Added three MCP intelligence tools.
+
+#### Validation
+
+- Integration tests: [actual result]
+- Full test suite: [actual result]
+- CLI verification: [actual result]
+- Claude Code verification: [actual result]
+
+#### Limitations
+
+- Dependency analysis currently supports Python.
+- Static imports only.
+- Dynamic imports and runtime dependencies are not resolved.
+- Dependency graph generated from current source.
+- No persistent graph cache yet.
+- Impact analysis identifies possible affected files,
+  not guaranteed behavioral changes.
+
+#### Next milestone
+
+Phase 10 — Persistent Project Memory.

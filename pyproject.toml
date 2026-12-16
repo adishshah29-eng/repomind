@@ -22,9 +22,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = [
-    "pytest>=8,<10"
-]
+dev = ["pytest>=8,<10"]
+mcp = ["mcp>=1.28,<2"]
 
 [project.scripts]
 repomind = "repomind.cli:app"

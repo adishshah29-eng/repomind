@@ -13,7 +13,7 @@ from repomind.embeddings import (
     create_embedding_provider
 )
 
-from repomind.retrieval import semantic_search
+from repomind.retrieval import search_repository
 
 from repomind.utils.console import console
 
@@ -64,40 +64,69 @@ def search(
         help="Display retrieved source code."
     ),
 
+    mode: str = typer.Option(
+        "hybrid",
+        "--mode",
+        help="Search mode: semantic, keyword or hybrid."
+    ),
+
+    source_only: bool = typer.Option(
+        False,
+        "--source-only",
+        help="Exclude tests and documentation from results."
+    ),
+
     json_output: bool = typer.Option(
         False,
         "--json",
         help="Return machine-readable JSON."
     )
 ):
-    """Search indexed repository code using semantic retrieval."""
+    """Search indexed repository code using semantic, keyword, or hybrid retrieval."""
 
     try:
 
-        provider = create_embedding_provider(
-            offline=True
-        )
+        if mode not in {
+            "semantic",
+            "keyword",
+            "hybrid"
+        }:
+            raise ValueError(
+                "Mode must be semantic, keyword or hybrid."
+            )
+
+        provider = None
+
+        if mode != "keyword":
+
+            provider = create_embedding_provider(
+                offline=True
+            )
 
         if json_output:
 
-            response = semantic_search(
+            response = search_repository(
                 root=path,
                 query=query,
                 provider=provider,
-                top_k=top_k
+                top_k=top_k,
+                mode=mode,
+                source_only=source_only
             )
 
         else:
 
             with console.status(
-                "Searching repository..."
+                f"Running {mode} search..."
             ):
 
-                response = semantic_search(
+                response = search_repository(
                     root=path,
                     query=query,
                     provider=provider,
-                    top_k=top_k
+                    top_k=top_k,
+                    mode=mode,
+                    source_only=source_only
                 )
 
     except Exception as error:
@@ -123,14 +152,18 @@ def search(
         return
 
     table = Table(
-        title="RepoMind Semantic Search"
+        title=f"RepoMind {response.mode.title()} Search"
     )
 
     table.add_column("Rank")
     table.add_column("File", overflow="fold")
     table.add_column("Symbol", overflow="fold")
     table.add_column("Lines")
-    table.add_column("Similarity")
+    table.add_column(
+        "Similarity"
+        if response.mode == "semantic"
+        else "Ranking Score"
+    )
 
     for rank, result in enumerate(
         response.results,
@@ -186,6 +219,9 @@ def search(
         Panel(
             Text(
                 f"Query: {response.query}\n"
+                f"Search mode: {response.mode}\n"
+                f"Score type: {response.score_type}\n"
+                f"Source only: {response.source_only}\n"
                 f"Model: {response.model_name}\n"
                 f"Vectors searched: "
                 f"{response.vectors_searched}\n"

@@ -20,6 +20,13 @@ from repomind.commands.index import (
 
 from repomind.commands.search import search
 
+from repomind.commands.serve import serve
+
+from repomind.commands.intelligence import (
+    tree,
+    deps,
+)
+
 app = typer.Typer(
     name="repomind",
     help="Local codebase intelligence for AI agents.",
@@ -57,6 +64,11 @@ app.command("index")(index)
 app.command("status")(status)
 
 app.command("search")(search)
+
+app.command("serve")(serve)
+
+app.command("tree")(tree)
+app.command("deps")(deps)
 
 if __name__ == "__main__":
     app()
